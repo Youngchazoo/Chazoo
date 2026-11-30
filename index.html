@@ -984,6 +984,7 @@ body.pt{counter-reset:rpn}
 .mbbar{display:flex}.mbbar i{display:block;height:100%}
 .mcpb .mbbar,.mcpb.bset .mbbar{display:flex}.mbbar i:first-child:not(:last-child){border-radius:0}
 .mbbar i:first-child:not(:last-child),.mbbar i:not(:first-child){border-radius:0}
+.mbov{color:var(--dn);font-size:12px;font-weight:800;margin-left:6px}
 </style>
 </head>
 <body>
@@ -3453,9 +3454,7 @@ function monthBudModal() {
 const catBar = (spent, bud) => h("span", { class: "mbbar" }, bud > 0 && spent > bud
   ? [h("i", { style: "width:" + (100 * bud / spent) + "%;background:var(--bl)" }), h("i", { style: "width:" + (100 - 100 * bud / spent) + "%;background:var(--dn)" })]
   : h("i", { style: "width:" + (bud ? Math.min(100, 100 * spent / bud) : spent ? 100 : 0) + "%;background:" + (!bud && spent ? "var(--dn)" : "var(--bl)") }));
-const catTxt = (spent, bud) => spent > bud
-  ? h("span", { style: "color:var(--dn)" }, usd0(spent - bud) + " over")
-  : h("span", {}, h("span", { style: "color:" + (bud && spent >= bud * 0.85 ? "var(--blt)" : "var(--c2)") }, usd0(spent)), " / " + usd0(bud));
+const catTxt = (spent, bud) => h("span", {}, h("span", { style: "color:" + (spent > bud ? "var(--dn)" : bud && spent >= bud * 0.85 ? "var(--blt)" : "var(--c2)") }, usd0(spent)), " / " + usd0(bud));
 function moneyView() {
   const M = money(), rec = sumBy(recFor(mm), r => r.amt), other = sumBy(monthSpends(), x => x.amt);
   const LIM = limitFor(mm), total = rec + other, left = LIM - total, pool = Math.max(0, LIM - rec), planned = sumBy(M.cats, c => c.alloc || 0);
