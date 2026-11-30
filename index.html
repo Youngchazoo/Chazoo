@@ -896,7 +896,7 @@ body.pt .sheet:not([style*="--ac"]){--xc:var(--rd);--xk:var(--rdk)}
 .mlg.sl .mll2{font-size:8px;font-weight:500;fill:var(--mu)}.mlg.sl .mla{font-size:9px}
 .brrow .brv{min-width:0}
 .mform{font-size:12.5px;color:var(--mu);margin:6px 0 2px}
-.evsum{margin:2px 0 8px}.evrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;color:var(--mu);margin-bottom:6px}.evrow b{font-size:14px;font-weight:800}.evbar{display:block;height:10px;margin:0}.evday{font-size:13px;color:var(--blt);font-weight:700;margin-top:7px}
+.evsum{margin:2px 0 8px}.evrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;color:var(--mu);margin-bottom:6px}.evrow b{font-size:14px;font-weight:800}.evbar{display:flex;height:10px;margin:0}.evday{font-size:13px;color:var(--blt);font-weight:700;margin-top:7px}
 .mshare{flex:none;margin-left:7px;font-size:11.5px;font-weight:700;color:var(--mu);align-self:center}.mname.hold{justify-content:flex-start}
 .brmonths{display:flex;gap:6px;overflow-x:auto;margin:2px -2px 10px;padding:2px;scrollbar-width:none}.brmonths::-webkit-scrollbar{display:none}
 .brmo{flex:none;border:1.5px solid var(--bl);background:none;color:var(--blt);font:inherit;font-size:13px;font-weight:700;padding:4px 13px;border-radius:99px;-webkit-tap-highlight-color:transparent}.brmo.on{background:var(--bl);color:var(--blk)}.brmo:active{background:color-mix(in srgb,var(--bl) 55%,#000);color:var(--blk)}
@@ -954,6 +954,33 @@ body.pt .sheet:not([style*="--ac"]){--xc:var(--rd);--xk:var(--rdk)}
 button.brm.brmb{font:inherit;font-size:12.5px;font-weight:700;border:0;color:var(--blt);display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 11px;border-radius:99px;background:color-mix(in srgb,var(--bl) 15%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent}button.brm.brmb.on{background:var(--bl);color:var(--blk)}.brcp{margin:-2px 0 10px}
 button.brsr.brxr{width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;font-size:14px;color:inherit;text-align:left;-webkit-tap-highlight-color:transparent}.brxc{margin-left:6px;vertical-align:-1px;opacity:.7;transition:transform .15s}.brxc.brxu{transform:rotate(180deg)}
 .mlf{display:flex;flex-direction:column;gap:4px;margin-top:2px}.mlf .mlh{font-size:12.5px;color:var(--mu);margin:0}.mlr{display:flex;align-items:center;gap:8px}.mlf .mlin{flex:1;min-width:0;gap:4px;padding:0 12px;border:1.5px solid color-mix(in srgb,var(--bl) 40%,var(--ln));border-radius:10px;background:var(--sf)}.mlf .mlin:focus-within{border-color:var(--bl)}.mlf .mlin span{font-size:17px;font-weight:700;color:var(--blt)}.mlf .mlin input{flex:1;min-width:0;font-size:17px;font-weight:700;color:var(--ink);padding:0;min-height:38px;height:38px}.mlset{flex:none;height:38px;min-width:54px;padding:0 14px;border:0;border-radius:10px;background:var(--bl);color:var(--blk);font:inherit;font-size:14px;font-weight:700}.mlset:active{background:color-mix(in srgb,var(--bl) 55%,#000)}
+.secdiv{height:2px;border-radius:2px;margin:26px 4px 24px;background:color-mix(in srgb,var(--bl) 30%,var(--ln))}body.pt .secdiv{background:color-mix(in srgb,var(--rd) 32%,var(--ln))}
+body.pt{counter-reset:rpn}
+.rpx>.exh{margin:-14px -14px 10px;padding:10px 14px;background:color-mix(in srgb,var(--rd) 11%,var(--sf));border-bottom:1px solid color-mix(in srgb,var(--rd) 22%,transparent);border-radius:10px 10px 0 0}
+.rpx>.exh h2::before{counter-increment:rpn;content:counter(rpn);flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--rd);color:var(--rdk);font-size:13px;font-weight:800;line-height:1}
+.rpx.done>.exh{background:color-mix(in srgb,var(--rd) 16%,var(--sf));border-bottom-color:color-mix(in srgb,var(--rd) 35%,transparent)}
+.rphd{text-align:center}.rphd .rpdn,.rphd .rpest{justify-content:center}.rphd .rpdn{flex-wrap:wrap}
+.rphd .rpest{width:auto;margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--ln);border-radius:0;background:none;font-size:13px}.rphd .rpest:empty{display:none}.rphd .rpsub{text-align:left;margin-top:14px;padding-top:10px;border-top:1px solid var(--ln);font-size:12.5px}
+.rphd .rpdn{row-gap:8px}.rphd .rpdn em{flex:0 0 100%;text-align:center;margin:0}
+.rpchev{flex:none;width:auto;text-align:right;font-style:normal;font-weight:800;font-size:15px;line-height:1;color:var(--rdt)}.rpchev.sp{visibility:hidden}
+.rpprh{gap:12px}.rpprh em{min-width:0;margin-left:4px;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,currentColor 12%,transparent);font-size:12.5px;white-space:nowrap}
+.bsm .bsl{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 6px;font-size:13px;color:var(--mu)}.bsm .bsl b{font-size:14px;color:var(--blt)}.bsr{padding:6px 0 2px;border-top:1px solid var(--ln)}.bsr:first-of-type{border-top:0}.bsh{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px}.bsv{font-weight:800;color:var(--blt)}.bsr .aprng{width:100%;margin:2px 0 4px;height:30px}.bso{opacity:.8}.bso small{font-weight:600;color:var(--mu);font-size:12px;margin-left:4px}.bso b{font-weight:800}.bsok{width:100%;height:42px;margin-top:10px;font-size:15px}
+.mhl{display:flex;align-items:center;gap:10px;min-width:0}.mplan{font:inherit;font-size:12.5px;font-weight:700;color:var(--blt);background:color-mix(in srgb,var(--bl) 14%,transparent);border:0;border-radius:99px;padding:3px 11px;-webkit-tap-highlight-color:transparent}
+.bsp{display:flex;justify-content:space-between;align-items:center;margin:8px 0 0;font-size:13.5px;color:var(--mu)}.bsp b{font-size:15px;color:var(--ink)}.bst{margin:6px 0 2px}.bsd{display:flex;align-items:center;gap:3px;padding:0 10px;border:1.5px solid color-mix(in srgb,var(--bl) 40%,var(--ln));border-radius:10px;background:var(--sf)}.bsd em{font-style:normal;font-weight:800;color:var(--blt)}.bsd input{width:72px;border:0;background:none;font-size:16px;font-weight:800;color:var(--ink);padding:0;height:34px;min-height:34px;outline:0;text-align:right}.bso .aprng:disabled{opacity:.55}.bsa{margin:10px 0 0}.bsm .bsl{margin:12px 0 4px}
+.bsr{padding:4px 0 0}.bsh{font-size:14px}.bsr .aprng{height:24px;margin:0 0 2px}.bsa .btn{background:var(--bl);color:var(--blk)}.bsp{margin:6px 0 0}.bsm .bsl{margin:8px 0 2px}
+.bsm .exh h2{font-size:24px;color:var(--blt);letter-spacing:-.2px}.bssub{margin:-6px 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}.bsr.bso{margin-top:8px;padding-top:10px;border-top:2px solid color-mix(in srgb,var(--bl) 45%,var(--ln))}
+.bsm .bst{margin:8px 0 6px}.bsm .bst .bsd input{text-align:left;width:88px}.bsm .bst>b{font-size:15px;color:var(--blt)}
+.bsd em{line-height:34px;height:34px;display:block;font-size:16px}
+.bshero{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 0 10px;padding:8px 14px;border-radius:14px;background:color-mix(in srgb,var(--bl) 10%,var(--sf));border:1.5px solid color-mix(in srgb,var(--bl) 38%,var(--ln))}.bshero em{font-style:normal;font-size:28px;font-weight:800;color:var(--blt);line-height:1}.bshero input{width:5.2ch;min-width:0;border:0;background:none;font-size:28px;font-weight:800;color:var(--ink);padding:0;height:40px;min-height:40px;outline:0;text-align:left}.bshero svg{color:var(--blt);opacity:.7;margin-left:4px}.bshero:focus-within{border-color:var(--bl)}.bsrm{display:flex;align-items:center;gap:8px}.bspill{font-size:11.5px;font-weight:700;color:var(--blt);background:color-mix(in srgb,var(--bl) 14%,transparent);border-radius:99px;padding:2px 9px}
+.bshero{margin:6px 0 8px;padding:5px 14px}.bshero em,.bshero input{font-size:22px}.bshero input{height:34px;min-height:34px}.bso{cursor:pointer;opacity:.75;transition:opacity .2s}.bso .aprng{pointer-events:none}.bso:not(.edit) .aprng{opacity:.6}.bso.edit{opacity:1}.bso.edit .aprng{pointer-events:auto}.bsrows{transition:opacity .2s}.bsm.oedit .bsrows{opacity:.3}
+.bso{cursor:default;opacity:.75}.bso .aprng{pointer-events:none;opacity:.6}
+.evopen{width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;align-items:center}.evopen span{display:inline-flex;align-items:center;gap:6px}.evopen svg{color:var(--blt)}
+.bspill.bad{color:var(--dn);background:color-mix(in srgb,var(--dn) 12%,transparent)}.bsnote{margin:6px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:var(--dn);min-height:0}.bsnote:empty{display:none}.bsok:disabled{opacity:.4}
+.bsblank .bsrows,.bsblank .bso{opacity:.35;transition:opacity .15s;pointer-events:none}
+.bsm .bso{cursor:pointer}.bsm.bstrim .bso{opacity:1}.bsm.bstrim .bso .aprng{pointer-events:auto;opacity:1}.bsm.bstrim .bsrows>*{opacity:.35;pointer-events:none}.bsm.bstrim .bsrows{cursor:pointer}
+.ddb .ddl{flex:1;height:2px;border-radius:2px;background:color-mix(in srgb,var(--gy) 55%,var(--ln));margin:0 4px 0 6px}.ddb i{margin-left:0}.ddone{margin-top:6px}
+.ddb{gap:8px}.ddb .ddl{margin:0}
+.ddb{gap:0}.ddb .ddl{margin:0 10px 0 0}.ddb .ddl:last-child{margin:0 0 0 10px}.ddb .ddt{margin-right:8px}.ddb em{margin-right:0}.ddb i{margin-left:8px;margin-right:2px}
 </style>
 </head>
 <body>
@@ -1549,6 +1576,7 @@ function hub() {
       h("b", { class: "dbi" }, n + "/" + GOAL)),
     PLAN.map(p => row(p.id, p.color, p.name, p.dogs.map(k => dogImg(k, k === "legs" ? 0.55 : 0.5)))),
     row("custom", CUSTOM_COLOR, "Custom", dogImg("custom", 0.55)),
+    secDiv("var(--ac)"),
     calendarView());
 }
 
@@ -2006,7 +2034,7 @@ function renderModal() {
   modalWas = !!modal;
   document.body.style.overflow = modal ? "hidden" : "";
   if (!modal) { root.replaceChildren(); return; }
-  const body = modal.type === "info" ? infoModal() : modal.type === "wdate" ? workoutDateModal() : modal.type === "wedit" ? weightEditModal() : modal.type === "vnote" ? vnoteModal() : modal.type === "rpinfo" ? rpInfoModal() : modal.type === "mcatopt" ? catOptModal() : modal.type === "mxdel" ? mxDelModal() : modal.type === "mhist" ? moneyHistModal() : modal.type === "newact" ? newActModal() : modal.type === "mamt" ? amtModal() : modal.type === "recap" ? recapModal() : modal.type === "wkhist" ? weeksModal() : modal.type === "pushcal" ? pushCalModal() : modal.type === "mrec" ? moneyRecModal() : modal.type === "mlimit" ? moneyLimitModal() : modal.type === "mdate" ? moneyDateModal() : modal.type === "leg" ? legModal() : modal.type === "day" ? dayModal(modal.ds) : modal.type === "confirm" ? confirmModal(modal) : modal.type === "caps" ? capsModal(modal) : modal.type === "bpick" ? benchPickModal() : modal.type === "mamt" ? amtPickModal() : modal.type === "mpick" ? monthPickModal() : modal.type === "cnext" ? nextModal(modal) : modal.type === "ptact" ? ptActModal(modal) : modal.type === "ptday" ? ptDayModal(modal) : progressModal(modal);
+  const body = modal.type === "info" ? infoModal() : modal.type === "wdate" ? workoutDateModal() : modal.type === "wedit" ? weightEditModal() : modal.type === "vnote" ? vnoteModal() : modal.type === "rpinfo" ? rpInfoModal() : modal.type === "mcatopt" ? catOptModal() : modal.type === "mxdel" ? mxDelModal() : modal.type === "mhist" ? moneyHistModal() : modal.type === "newact" ? newActModal() : modal.type === "mamt" ? amtModal() : modal.type === "recap" ? recapModal() : modal.type === "wkhist" ? weeksModal() : modal.type === "pushcal" ? pushCalModal() : modal.type === "mrec" ? moneyRecModal() : modal.type === "mlimit" ? moneyLimitModal() : modal.type === "mbudset" ? monthBudModal() : modal.type === "mdate" ? moneyDateModal() : modal.type === "leg" ? legModal() : modal.type === "day" ? dayModal(modal.ds) : modal.type === "confirm" ? confirmModal(modal) : modal.type === "caps" ? capsModal(modal) : modal.type === "bpick" ? benchPickModal() : modal.type === "mamt" ? amtPickModal() : modal.type === "mpick" ? monthPickModal() : modal.type === "cnext" ? nextModal(modal) : modal.type === "ptact" ? ptActModal(modal) : modal.type === "ptday" ? ptDayModal(modal) : progressModal(modal);
   root.replaceChildren(h("div", { class: "scrim", onclick: e => { if (e.target === e.currentTarget) closeModal(); } },
     h("div", { class: "sheet", role: "dialog", "aria-modal": "true", style: modal.wk ? "--dn:var(--ac);--clr:var(--ac)" : modal.type === "mamt" ? "--ac:var(--bl);--on:var(--blk)" : modal.type === "caps" ? "--ac:var(--cy);--on:var(--cyk)" : modal.type === "mpick" && modal.theme ? modal.theme : modal.type === "newact" || (modal.type === "confirm" && document.body.classList.contains("pt")) ? "--ac:var(--rd);--on:var(--rdk);--dn:var(--rdt)" : modal.type === "pushcal" ? KCAL[modal.kind || "u"].theme : modal.type === "wkhist" ? "--ac:var(--gd);--on:var(--gdk)" : (["mdate", "mlimit", "mrec", "mhist", "mamt", "mcatopt"].includes(modal.type) || (modal.type === "confirm" && tab === "money")) ? "--ac:var(--bl);--on:var(--blk)" : (modal.type === "confirm" && tab === "settings") || modal.type === "info" ? "--ac:var(--gy);--on:var(--gyk);--dn:var(--gyt)" : null }, body)));
 }
@@ -2195,6 +2223,7 @@ function caliMain() {
       i === caliAssigned(t) && x.id !== g.id && h("i", { class: "recdot" }),
       calImg(x.id, 4200, 56, 70)))),
     h("div", { class: "card calgroup" }, g.ex.filter(e => !exHidden(e, t)).map(e => calCard(g, e, t, true))),
+    secDiv("var(--cy)"),
     h("div", { style: "--ac:var(--cy);--on:var(--cyk)" }, calendarView(ds => { selDate = ds; render(); }, "cali")));
 }
 
@@ -2594,15 +2623,16 @@ function ptView() {
   const d = selDate, pages = [["prov", "Tendon provocation"], ["pt", "Physical therapy"]];
   const sw = h("div", { class: "seg ptpages", role: "group", "aria-label": "Page" }, pages.map(([k, l]) => h("button", { type: "button", class: k === ptPage ? "on" : "", "aria-pressed": String(k === ptPage), onclick: () => { ptPage = k; render(); } }, l)));
   const mir = "--bg:var(--pg)";
-  if (ptPage === "pt") { const want = d === today() && !rpHist ? null : d; if (rpDate !== want) { rpDate = want; rpSn = 0; rpDay = null; rpHist = false; } return h("section", { style: mir }, sw, ...rpMain(), h("div", { style: "--ac:var(--rd);--on:var(--rdk);margin-top:14px" }, calendarView(ptTap, "pt"))); }
+  const top = [h("div", { class: "hhead" }, h("h1", {}, "Tendinitis")), h("p", { class: "m hdate" }, (ptPage === "pt" ? (rpDate || d) : d) === today() ? "Today" : longDate(ptPage === "pt" ? (rpDate || d) : d))];
+  if (ptPage === "pt") { const want = d === today() && !rpHist ? null : d; if (rpDate !== want) { rpDate = want; rpSn = 0; rpDay = null; rpHist = false; } return h("section", { style: mir }, ...top, sw, ...rpMain(), secDiv(), h("div", { style: "--ac:var(--rd);--on:var(--rdk)" }, calendarView(ptTap, "pt"))); }
   const rat = ptSeries(), imp = ptImpact(rat);
-  return h("section", { style: mir }, sw,
-    h("div", { class: "hhead" }, h("h1", {}, "Tendinitis")),
-    h("p", { class: "m hdate" }, d === today() ? "Today" : longDate(d)),
+  return h("section", { style: mir }, ...top, sw,
     ...ptEntry(d),
+    secDiv(),
     h("div", { class: "seg ptknee" }, KNEES.map(([k, l]) => h("button", { class: k === ptKnee ? "on" : "", "aria-pressed": String(k === ptKnee), onclick: () => { ptKnee = k; render(); } }, l))),
     ptTrendCard(rat),
     ptImpactCard(imp),
+    secDiv(),
     h("div", { style: "--ac:var(--rd);--on:var(--rdk)" }, calendarView(ptTap, "pt")));
 }
 
@@ -2782,7 +2812,8 @@ const RP_PROG = [["quad", "Quadriceps isometric", "w"], ["squat", "Knee-dominant
   ["isolunge", "ISO lunge", "t"], ["slstand", "Single-leg stand", "t"], ["hop", "Hopping level", "l"], ["bridge", "Bridge level", "l"]];
 function rpSeries(k, m) {
   return rpSess().map(s => { const x = s.ex[k]; if (!x) return null;
-    if (m === "t") return x.L || x.R ? { date: s.date, v: x.L || 0, v2: x.R || 0, top: Math.max(x.L || 0, x.R || 0) } : null; // both legs, longest hold of each
+    if (m === "t") { const lg = side => { const g = x["g" + side], c = x["c" + side] || 0, best = Math.max(c, Array.isArray(g) && g.length ? Math.max(...g) : 0); return best || (x[side] || 0); }; // the longest single hold on each leg (older sessions without the hold list use their total)
+      const a = lg("L"), b = lg("R"); return a || b ? { date: s.date, v: a, v2: b, top: Math.max(a, b) } : null; }
     const v = m === "w" ? x.w : x.lvl; return v ? { date: s.date, v, top: v } : null; }).filter(Boolean);
 }
 function rpSvg(pts, m) {
@@ -2802,11 +2833,11 @@ function rpSvg(pts, m) {
 function rpProgressCard() {
   const r = rp(), rows = RP_PROG.map(([k, n, m]) => ({ k, n, m, pts: rpSeries(k, m) })).filter(x => x.pts.length);
   const lastOf = x => x.pts[x.pts.length - 1];
-  const fm = x => { const l = lastOf(x); return x.m === "t" ? "L " + fmtT(l.v) + " · R " + fmtT(l.v2) : x.m === "w" ? l.v + " " + UNIT : "Level " + l.v + " of " + (RP_EX[x.k].levels || []).length; };
+  const fm = x => { const l = lastOf(x); return x.m === "t" ? "L " + fmtT(Math.max(...x.pts.map(p => p.v))) + " · R " + fmtT(Math.max(...x.pts.map(p => p.v2))) : x.m === "w" ? l.v + " " + UNIT : "Level " + l.v + " of " + (RP_EX[x.k].levels || []).length; };
   return h("div", { class: "card ptc" }, h("h2", {}, "Progress"),
     !rows.length ? h("p", { class: "m", style: "margin:8px 0 0" }, "Finish a session and your weights, hold times and levels will show up here.") :
     rows.map(x => { const a = x.pts[0].top, b = lastOf(x).top, d = b - a, open = rpOpen === x.k, chart = x.m !== "l";
-      const head = [h("b", {}, x.n), h("span", {}, fm(x)), h("em", { class: d > 0 ? "up" : d < 0 ? "dn" : "" }, x.pts.length > 1 ? (d > 0 ? "+" : d < 0 ? "−" : "") + (x.m === "t" ? fmtT(Math.abs(d)) : Math.abs(Math.round(d * 10) / 10)) : "first")];
+      const head = [h("b", {}, x.n), h("span", {}, fm(x)), h("em", { class: d > 0 ? "up" : d < 0 ? "dn" : "" }, x.pts.length > 1 ? (d > 0 ? "+" : d < 0 ? "−" : "") + (x.m === "t" ? fmtT(Math.abs(d)) : Math.abs(Math.round(d * 10) / 10)) : "first"), h("i", { class: "rpchev" + (chart ? "" : " sp"), "aria-hidden": "true" }, chart ? (open ? "−" : "+") : "+")];
       return h("div", { class: "rppr" }, chart ? h("button", { type: "button", class: "rpprh", "aria-expanded": String(open), onclick: () => { rpOpen = open ? null : x.k; render(); } }, ...head) : h("div", { class: "rpprh" }, ...head),
         chart && open && tipChart(rpSvg(x.pts, x.m))); }));
 }
@@ -3173,6 +3204,8 @@ function rpFinish(stage, idx) {
   rpFin = { key: stage + "-" + idx + rpDSuf() + "|" + (rpDate || dr._d || today()), snap: null }; rpUndo = undoInfo; rpBurst = true; setTimeout(() => { rpBurst = false; }, 900); rpDing();
   if (!rpDate && full) rpDay = null; rpSync(); render();
 }
+// A quiet labelled line that splits one part of a page from the next.
+const secDiv = c => h("div", { class: "secdiv", role: "separator", style: c ? "background:color-mix(in srgb," + c + " 32%,var(--ln))" : null });
 function rpDoneView(out) {
   const r = rp(), ss = rpSess(), items = rpBench(2), got = items.filter(it => rpMet(it, r)).length;
   if (r.notice) out.push(h("button", { type: "button", class: "card rpnote", onclick: () => { delete r.notice; save(); render(); } }, h("b", {}, r.notice.to === "done" ? "Rehab complete" : "Moved up to Stage " + r.notice.to), h("span", {}, "Tap to dismiss.")));
@@ -3203,8 +3236,8 @@ function rpToday() {
   const est = h("div", { class: "rpest" }), dnRow = h("div", { class: "rpdn" });
   const dnav = h("div", { class: "ptnav rpdn2" }, h("button", { class: "lnk", "aria-label": "Previous day", onclick: () => { selDate = ptPrev(vd); render(); } }, "‹"), h("b", { class: "m hdate rpdl" }, vd === today() ? "Today" : longDate(vd)),
     h("button", { class: "lnk", "aria-label": "Next day", disabled: vd >= today(), onclick: () => { selDate = ptNext(vd); render(); } }, "›"));
-  const hdr = h("div", { class: "card ptc rphd" }, dnav, h("small", {}, "Stage " + stage), h("h2", {}, RP_STAGE[stage].t), h("p", {}, RP_STAGE[stage].sub), est,
-    stage === 1 && dnRow);
+  const hdr = h("div", { class: "card ptc rphd" }, dnav, h("small", {}, "Stage " + stage), h("h2", {}, RP_STAGE[stage].t),
+    stage === 1 && dnRow, est, stage !== 1 && h("p", { class: "rpsub" }, RP_STAGE[stage].sub));
   if (stage !== r.stage && !rpDate) out.push(h("div", { class: "card rpview" }, h("span", {}, h("b", {}, "Viewing Stage " + stage), h("small", {}, "You're on Stage " + r.stage)), h("button", { type: "button", class: "btn", onclick: () => askConfirm("Make Stage " + stage + " your current stage?", "Yes", () => { r.stage = stage; rpView = null; rpDay = null; r.wk = 1; save(); render(); }, null, "Cancel", "Change your stage?") }, "Switch to Stage " + stage)));
   out.push(hdr);
   const days = RP_DAYS[stage], cur = forced ? Math.max(0, days.findIndex(d => d.n === forced.day)) : Math.min(days.length - 1, rpDay != null ? rpDay : rpDate ? 0 : (r.nxt && r.nxt[stage]) || 0), day = days[cur];
@@ -3244,7 +3277,7 @@ function rpToday() {
       rpTm = null; rpStopRun(); rpFin = null; rpUndo = null; rpWarn = ""; rpDay = cur; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
     } }, "Start session 2"),
   ));
-  out.push(rpBenchCard(stage), rpProgressCard(), rpRefCard());
+  out.push(secDiv(), rpBenchCard(stage), rpProgressCard(), rpRefCard());
   return out;
 }
 // A past day on the Physical therapy page: what was finished that day.
@@ -3359,6 +3392,60 @@ const catsFor = (M, mo) => M.cats.filter(c => !c.from || c.from <= mo);
 // A category budget belongs to a month and carries forward: changing it in a month changes that month and later ones, never earlier ones. (c.budBy = { "0000-00": the budget before any change, "YYYY-MM": new budget from that month })
 const budOf = (c, mo) => { const B = c.budBy; if (!B) return c.budget || 0; const k = Object.keys(B).filter(x => x <= mo).sort().pop(); return k ? B[k] : (c.budget || 0); };
 const setBudOf = (c, mo, v) => { const B = c.budBy || (c.budBy = { "0000-00": c.budget || 0 }); Object.keys(B).forEach(k => { if (k > mo) delete B[k]; }); B[mo] = v > 0 ? v : 0; delete c.budgetDemo; };
+// First time you open Spending in a new month, one window to set every everyday budget (sliders start from last month's amounts).
+let budPending = false;
+function maybeMonthSet() { // the first time the app is opened in a new month (on any page), the budget window comes up once
+  const cm = today().slice(0, 7);
+  if (state.budSeen === undefined) { state.budSeen = cm; save(); return; } // first run of this feature: wait for the next new month
+  if (state.budSeen === cm || budPending) return;
+  const M = money(); if (!catsFor(M, cm).some(c => !c.auto && budOf(c, cm) > 0)) { state.budSeen = cm; save(); return; }
+  budPending = true;
+  setTimeout(() => { budPending = false; if (modal || state.budSeen === cm) return; mm = cm; state.budSeen = cm; save(); modal = { type: "mbudset" }; renderModal(); }, 700);
+}
+function monthBudModal() {
+  const M = money(), mo = mm, rec = sumBy(recFor(mo), r => r.amt), prevPool = Math.max(0, limitFor(mo) - rec);
+  let pool = prevPool;
+  const cats = () => catsFor(M, mo).filter(c => !c.auto), draft = {}; cats().forEach(c => { draft[c.id] = budOf(c, mo); });
+  const used = () => sumBy(cats(), c => draft[c.id] || 0), name = new Date(mo + "-01T00:00:00").toLocaleDateString("en-US", { month: "long" });
+  const left = h("small", { class: "bspill" }, "Remaining"), otherV = h("span", { class: "bsv" }), otherR = h("input", { type: "range", class: "aprng", min: "0", max: "100", step: "5", "aria-label": "Other: what is left", tabindex: "-1" }); let otherEdit = false, rem0 = 0, bsmEl = null, okBtn = null, noteEl = null, blank = false, trim = false, poolStart = 0;
+  const listEl = h("div", { class: "bsrows" }), paints = [];
+  const sync = () => { const raw0 = pool - used(), rest = Math.max(0, raw0), over = raw0 < 0 && !blank; bsmEl && bsmEl.classList.toggle("bsblank", blank); left.textContent = over ? "Over by" : "Remaining"; otherR.step = trim ? "1" : "5"; left.classList.toggle("bad", over); bsmEl && bsmEl.classList.toggle("bsover", over); if (okBtn) okBtn.disabled = over || blank; if (noteEl) noteEl.textContent = over ? "Lower your budgets by " + usd0(-raw0) + " to fit" : ""; otherV.textContent = usd0(over ? -raw0 : rest); const omx = Math.max(1, trim ? poolStart : pool); otherR.max = String(omx); otherR.value = String(rest); otherR.style.setProperty("--p", (omx > 0 ? 100 * Math.min(rest, omx) / omx : 0) + "%"); };
+  const build = () => { paints.length = 0; listEl.replaceChildren(...cats().map(c => {
+    const val = h("span", { class: "bsv" }), base = Math.ceil((draft[c.id] || 0) / 5) * 5, rng = h("input", { type: "range", class: "aprng", min: "0", step: "5", "aria-label": c.name + " budget" });
+    const paint = () => { const mx = Math.max(Math.floor(pool / 5) * 5, base); rng.max = String(mx); rng.disabled = mx <= 0; draft[c.id] = Math.max(0, draft[c.id] || 0); rng.value = String(Math.round(draft[c.id] / 5) * 5); val.textContent = usd0(draft[c.id]); rng.style.setProperty("--p", (mx > 0 ? 100 * draft[c.id] / mx : 0) + "%"); };
+    rng.addEventListener("input", () => { const others = used() - (draft[c.id] || 0), cur = draft[c.id] || 0, v = Math.max(0, Math.min(Number(rng.value), Math.max(Math.floor((pool - others) / 5) * 5, cur))); draft[c.id] = v; paint(); sync(); });
+    paints.push(paint); paint();
+    return h("div", { class: "bsr" }, h("div", { class: "bsh" }, h("span", {}, c.name), val), rng); })); sync(); };
+  const pin = mInput("bsin", "", { "aria-label": "Everyday budget for " + name, value: String(Math.round(prevPool)) });
+  // While you are typing in the box nothing else changes (it all greys out); the new budget is applied when you click away or press Enter. Empty = $0.
+  pin.addEventListener("focus", () => { exitTrim(); blank = true; sync(); });
+  pin.addEventListener("input", () => { blank = true; sync(); });
+  pin.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); pin.blur(); } });
+  pin.addEventListener("blur", () => { blank = false; const n = numOf(pin.value); pool = n > 0 ? n : 0; pin.value = String(Math.round(pool)); paints.forEach(f => f()); sync(); });
+  // Tap Other to lower your overall budget: everything else greys out and Other can only be dragged down. Tap a budget to go back.
+  const enterTrim = () => { if (trim || blank) return; rem0 = Math.max(0, Math.floor(pool - used())); if (rem0 <= 0) return; trim = true; poolStart = pool; bsmEl.classList.add("bstrim"); sync(); };
+  const exitTrim = () => { if (!trim) return; trim = false; bsmEl.classList.remove("bstrim"); sync(); };
+  otherR.tabIndex = -1;
+  otherR.addEventListener("input", () => { if (!trim) return; const v = Math.max(0, Math.min(Number(otherR.value), rem0)); pool = poolStart - (rem0 - v); pin.value = String(Math.round(pool)); paints.forEach(f => f()); sync(); });
+  listEl.addEventListener("click", exitTrim);
+  const nn = h("input", { class: "n", placeholder: "New item", "aria-label": "New item name" });
+  const addItem = () => { const n = nn.value.trim(); if (!n) return; const ai = M.cats.findIndex(c => c.auto); const c = { id: uid(), name: n, alloc: null, from: mo }; M.cats.splice(ai < 0 ? M.cats.length : ai, 0, c); draft[c.id] = 0; nn.value = ""; save(); build(); };
+  nn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addItem(); } };
+  build();
+  bsmEl = h("div", { class: "bsm" },
+    sheetHead(name),
+    h("p", { class: "bssub" }, "Everyday Expense Budgets"),
+    h("label", { class: "bshero" }, h("em", {}, "$"), pin),
+    listEl,
+    h("div", { class: "bsr bso", onclick: enterTrim }, h("div", { class: "bsh" }, h("span", {}, "Other"), h("span", { class: "bsrm" }, left, otherV)), otherR),
+    h("div", { class: "madd sm bsa" }, nn, h("button", { class: "btn", type: "button", "aria-label": "Add item", onclick: addItem }, "+")),
+    noteEl = h("p", { class: "bsnote", role: "status" }),
+    okBtn = h("button", { type: "button", class: "mbset bsok", onclick: () => {
+      if (blank || used() > pool + 0.5) return;
+      if (Math.round(pool) !== Math.round(prevPool)) { const L = M.limBy || (M.limBy = {}); if (!("0000-00" in L)) L["0000-00"] = M.limit; Object.keys(L).forEach(k => { if (k > mo) delete L[k]; }); L[mo] = Math.round(pool) + rec; delete M.limDemo; }
+      cats().forEach(c => { if ((draft[c.id] || 0) !== budOf(c, mo)) setBudOf(c, mo, draft[c.id] || 0); }); modal = null; save(); render(); } }, "Set"));
+  sync(); return bsmEl;
+}
 function moneyView() {
   const M = money(), rec = sumBy(recFor(mm), r => r.amt), other = sumBy(monthSpends(), x => x.amt);
   const LIM = limitFor(mm), total = rec + other, left = LIM - total, pool = Math.max(0, LIM - rec), planned = sumBy(M.cats, c => c.alloc || 0);
@@ -3383,16 +3470,17 @@ function moneyView() {
         left < 0 && h("i", { style: "width:" + Math.min(100, 100 * -left / Math.max(LIM, 1)) + "%;background:var(--dn)" })),
       h("div", { class: "mleg" }, h("span", {}, h("u", { style: "background:var(--bld)" }), "Recurring ", h("b", {}, usd0(rec))), h("span", {}, h("u", { style: "background:var(--bl)" }), "Everyday ", h("b", {}, usd0(other)))),
       h("div", { class: "mleft" + (left < 0 ? " over" : "") }, left >= 0 ? usd0(left) + " left" : usd0(-left) + " over")),
+    secDiv(),
     h("button", { class: "card mrecbtn", "aria-label": "Recurring expenses", onclick: () => { modal = { type: "mrec" }; renderModal(); } },
       h("div", { class: "mh" }, h("h2", {}, "Recurring"), h("span", {}, usd0(rec))),
       h("span", { class: "mbar", style: "margin:0 0 6px" }, h("i", { style: "width:" + pct(rec) + ";background:var(--bld)" })),
       h("span", { class: "mleg" }, Math.round(LIM ? 100 * rec / LIM : 0) + "% of your " + usd0(LIM) + " overall budget")),
     h("div", { class: "card mcard" },
-      h("div", { class: "mh" }, h("h2", {}, "Everyday expenses"), h("span", {}, usd0(other))),
+      h("button", { type: "button", class: "mh evopen", "aria-label": "Everyday expense budgets. Tap to change", onclick: () => { modal = { type: "mbudset" }; renderModal(); } }, h("h2", {}, "Everyday expenses"), h("span", {}, usd0(other), raw('<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>'))),
 (() => { const live = mm === today().slice(0, 7), dim = new Date(Number(mm.slice(0, 4)), Number(mm.slice(5, 7)), 0).getDate(), dl = live ? dim - Number(today().slice(8, 10)) + 1 : 0, used = pool ? Math.round(100 * other / pool) : (other ? 100 : 0), tn = used > 100 ? "var(--dn)" : used >= 85 ? "var(--bl)" : "var(--c2)", tt = used > 100 ? "var(--dn)" : used >= 85 ? "var(--blt)" : "var(--c3)";
         return h("div", { class: "evsum" },
           h("div", { class: "evrow" }, h("b", { style: "color:" + tt }, used + "% used"), h("small", { style: "color:" + tt }, left >= 0 ? usd0(left) + " left of " + usd0(pool) : usd0(-left) + " over " + usd0(pool))),
-          h("span", { class: "mbar evbar" }, h("i", { style: "width:" + Math.min(100, used) + "%;background:" + tn })),
+          h("span", { class: "mbar evbar" }, other > pool && pool > 0 ? [h("i", { style: "width:" + (100 * pool / other) + "%;background:var(--bl)" }), h("i", { style: "width:" + (100 - 100 * pool / other) + "%;background:var(--dn)" })] : h("i", { style: "width:" + Math.min(100, used) + "%;background:" + (used > 100 ? "var(--dn)" : tn) })),
           live && dl > 0 && h("div", { class: "evday" }, left > 0 ? usd0(Math.floor(left / dl)) + " a day for the " + (dl === 1 ? "last day" : "last " + dl + " days") : "No everyday money left this month")); })(),
       overBud > 0 && h("div", { class: "mpool over" }, "Budgets add up to " + usd0(budSum) + ", " + usd0(overBud) + " more than your " + usd0(pool) + " everyday budget"),
       catsFor(M, mm).map(c => {
@@ -3952,10 +4040,10 @@ function dailyView() {
   const bump = dailyBump; dailyBump = false;
   return h("section", {},
     h("div", { class: "hhead" }, h("h1", {}, "Daily"), h("button", { class: "iconbtn setg", "aria-label": "Settings", onclick: () => goTab("settings") }, raw(COG))),
-    h("p", { class: "m hdate" }, longDate(t), t !== real && h("button", { class: "lnk dback", onclick: () => dailyPick(real) }, "Back to today")),
+    h("p", { class: "m hdate" }, t === real ? "Today" : longDate(t), t !== real && h("button", { class: "lnk dback", onclick: () => dailyPick(real) }, "Back to today")),
     week, planBar, todo.map(f => { const el = f.mk(false); if (dailyHT[f.key]) el.classList.add("dclosing"); return el; }),
     finished.length > 0 && h("div", { class: "ddone" },
-      h("button", { class: "ddb" + (dailyDoneOpen ? " open" : ""), "aria-expanded": String(dailyDoneOpen), onclick: () => { dailyDoneOpen = !dailyDoneOpen; render(); } }, t === real ? "Completed today" : "Completed", h("em", { class: bump ? "bump" : "" }, String(finished.length)), h("i", { "aria-hidden": "true" })),
+      h("button", { class: "ddb" + (dailyDoneOpen ? " open" : ""), "aria-expanded": String(dailyDoneOpen), onclick: () => { dailyDoneOpen = !dailyDoneOpen; render(); } }, h("span", { class: "ddl", "aria-hidden": "true" }), h("span", { class: "ddt" }, t === real ? "Completed today" : "Completed"), h("em", { class: bump ? "bump" : "" }, String(finished.length)), h("i", { "aria-hidden": "true" }), h("span", { class: "ddl", "aria-hidden": "true" })),
       dailyDoneOpen && finished.map(f => { const open = !!dailyExp[f.key], el = f.mk(!open, true);
         el.addEventListener("click", ev => { if (ev.target.closest("button, .chip, .dchips, .drate, .dgo")) return; dailyExp[f.key] = !open; render(); });
         return el; })));
@@ -3976,6 +4064,7 @@ function render() {
   } else v = tab === "settings" ? backupView() : tab === "money" ? moneyView() : tab === "rehab" ? ptView() : moduleView(MODULES.find(m => m.id === tab));
   document.body.classList.toggle("cali", tab === "cali");
   document.body.classList.toggle("pt", tab === "rehab");
+  maybeMonthSet();
   document.body.classList.toggle("money", tab === "money");
   document.body.classList.toggle("set", tab === "settings");
   document.body.classList.toggle("daily", tab === "daily");
