@@ -994,7 +994,9 @@ body.pt .wen{border-color:var(--rd);color:var(--rdt)}
 body.pt .wen{-webkit-tap-highlight-color:transparent;transition:none}body.pt .wen:active{background:var(--rd);color:var(--rdk)}body.pt .wereset{border-color:var(--rd);color:var(--rdt);background:var(--sf)}body.pt .wereset:active{background:var(--rd);color:var(--rdk)}
 .dcard:not(.dpt):not(.dcompact) .dbtns{margin-top:10px}.dcard .dgo{top:6px;height:24px}
 .evopen svg{color:var(--ac);opacity:.7}.evsum{cursor:pointer;-webkit-tap-highlight-color:transparent}.evsum:active{background:color-mix(in srgb,var(--bl) 22%,var(--bg))}
-.evtop{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:none;--ci:var(--bl)}.evtop{margin:-14px -14px 0;padding:14px 14px 0}.mcard:has(.evtop:active){transform:scale(1.02)}.evtop::after{content:"";position:absolute;top:6px;right:6px;width:4px;height:4px;border-top:1.5px solid var(--ci);border-left:1.5px solid var(--ci);transform:rotate(45deg);opacity:.5;pointer-events:none}.evsum:active{background:none}.evsum{cursor:pointer}
+.evtop{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:none;--ci:var(--bl)}.evtop{margin:-14px -14px 0;padding:14px 14px 0}.mcard:has(.evtop:active){transform:scale(1.02)}.evtop::after{content:"";position:absolute;top:6px;right:6px;width:4px;height:4px;border-top:1.5px solid var(--ci);border-left:1.5px solid var(--ci);transform:rotate(45deg);opacity:.5;pointer-events:none}.evsum:active{background:color-mix(in srgb,var(--bl) 9%,var(--sf))}.evsum{cursor:pointer}
+.sheet.rcsh{--xc:var(--gy)!important;--xk:var(--gyk)!important}
+.gmore{display:block;margin:6px 0 0;padding:4px 0;background:none;border:0;font:inherit;font-size:13px;font-weight:700;color:var(--blt);-webkit-tap-highlight-color:transparent}.gmore:active{opacity:.6}
 </style>
 </head>
 <body>
@@ -2052,7 +2054,7 @@ function renderModal() {
   if (!modal) { root.replaceChildren(); return; }
   const body = modal.type === "info" ? infoModal() : modal.type === "wdate" ? workoutDateModal() : modal.type === "wedit" ? weightEditModal() : modal.type === "vnote" ? vnoteModal() : modal.type === "rpinfo" ? rpInfoModal() : modal.type === "mcatopt" ? catOptModal() : modal.type === "mxdel" ? mxDelModal() : modal.type === "mhist" ? moneyHistModal() : modal.type === "newact" ? newActModal() : modal.type === "mamt" ? amtModal() : modal.type === "recap" ? recapModal() : modal.type === "wkhist" ? weeksModal() : modal.type === "pushcal" ? pushCalModal() : modal.type === "mrec" ? moneyRecModal() : modal.type === "mlimit" ? moneyLimitModal() : modal.type === "mbudset" ? monthBudModal() : modal.type === "mdate" ? moneyDateModal() : modal.type === "leg" ? legModal() : modal.type === "day" ? dayModal(modal.ds) : modal.type === "confirm" ? confirmModal(modal) : modal.type === "caps" ? capsModal(modal) : modal.type === "bpick" ? benchPickModal() : modal.type === "mamt" ? amtPickModal() : modal.type === "mpick" ? monthPickModal() : modal.type === "cnext" ? nextModal(modal) : modal.type === "ptact" ? ptActModal(modal) : modal.type === "ptday" ? ptDayModal(modal) : progressModal(modal);
   root.replaceChildren(h("div", { class: "scrim", onclick: e => { if (e.target === e.currentTarget) closeModal(); } },
-    h("div", { class: "sheet", role: "dialog", "aria-modal": "true", style: modal.wk ? "--dn:var(--ac);--clr:var(--ac)" : modal.type === "mamt" ? "--ac:var(--bl);--on:var(--blk)" : modal.type === "caps" ? "--ac:var(--cy);--on:var(--cyk)" : modal.type === "mpick" && modal.theme ? modal.theme : modal.type === "newact" || (modal.type === "confirm" && document.body.classList.contains("pt")) ? "--ac:var(--rd);--on:var(--rdk);--dn:var(--rdt)" : modal.type === "pushcal" ? KCAL[modal.kind || "u"].theme : modal.type === "wkhist" ? "--ac:var(--gd);--on:var(--gdk)" : (["mdate", "mlimit", "mrec", "mhist", "mamt", "mcatopt"].includes(modal.type) || (modal.type === "confirm" && tab === "money")) ? "--ac:var(--bl);--on:var(--blk)" : (modal.type === "confirm" && tab === "settings") || modal.type === "info" ? "--ac:var(--gy);--on:var(--gyk);--dn:var(--gyt)" : null }, body)));
+    h("div", { class: "sheet" + (modal.type === "recap" ? " rcsh" : ""), role: "dialog", "aria-modal": "true", style: modal.wk ? "--dn:var(--ac);--clr:var(--ac)" : modal.type === "mamt" ? "--ac:var(--bl);--on:var(--blk)" : modal.type === "caps" ? "--ac:var(--cy);--on:var(--cyk)" : modal.type === "mpick" && modal.theme ? modal.theme : modal.type === "newact" || (modal.type === "confirm" && document.body.classList.contains("pt")) ? "--ac:var(--rd);--on:var(--rdk);--dn:var(--rdt)" : modal.type === "pushcal" ? KCAL[modal.kind || "u"].theme : modal.type === "wkhist" ? "--ac:var(--gd);--on:var(--gdk)" : (["mdate", "mlimit", "mrec", "mhist", "mamt", "mcatopt"].includes(modal.type) || (modal.type === "confirm" && tab === "money")) ? "--ac:var(--bl);--on:var(--blk)" : (modal.type === "confirm" && tab === "settings") || modal.type === "info" ? "--ac:var(--gy);--on:var(--gyk);--dn:var(--gyt)" : null }, body)));
 }
 document.addEventListener("keydown", e => { if (e.key === "Escape" && modal) closeModal(); });
 
@@ -2253,7 +2255,8 @@ function caliMain() {
 const ACTS = [
   { k: "training", label: "Training", unit: "min" }, { k: "golf", label: "Golf", unit: "holes" }, { k: "walking", label: "Walking", unit: "min" },
   { k: "squats", label: "Squats", unit: "sets" }, { k: "pt", label: "PT", unit: "min" }, { k: "trampoline", label: "Trampoline", unit: "min" }, { k: "other", label: "Other", unit: "min" }];
-const actOf = k => ACTS.find(a => a.k === k);
+const NONE_ACT = { k: "none", label: "None" };
+const actOf = k => k === "none" ? NONE_ACT : ACTS.find(a => a.k === k);
 const TLV = [["L", "Light"], ["M", "Medium"], ["H", "Hard"]];
 const actName = (a, acts) => a.label + (a.k === "training" && trLv(acts[a.k]) ? " (" + trLv(acts[a.k]) + ")" : "");
 let trMenu = null; // the date whose Training intensity drop-down is open
@@ -2375,6 +2378,7 @@ function ptImpact(rat) {
   const logged = list("ptacts");
   const pairs = logged.filter(a => rat[ptNext(a.date)] != null).map(a => ({ aDate: a.date, mDate: ptNext(a.date), v: rat[ptNext(a.date)], acts: a.acts }));
   const base = []; ACTS.filter(A => !actHidden(A.k)).forEach(A => { base.push(A); if (A.k === "training") TLV.forEach(([c]) => base.push({ k: "training", label: "Training (" + c + ")", lvl: c })); });
+  base.push(NONE_ACT); // doing nothing at all is tracked too
   return { pairs, rows: base.map(A => {
     const has = a => A.lvl ? a.acts[A.k] === A.lvl : A.k in a.acts;
     const w = pairs.filter(p => has(p)), wo = pairs.filter(p => !has(p));
@@ -2443,14 +2447,14 @@ function ptTrendCard(rat) {
     tipChart(trendSvg(rat, ptRange)));
 }
 function ptImpactCard(imp) {
-  const rows = imp.rows.filter(r => r.A.k === "pt").concat(imp.rows.filter(r => r.A.k !== "pt").sort((a, b) => (b.ok - a.ok) || ((b.diff || 0) - (a.diff || 0))));
+  const rows = imp.rows.filter(r => r.A.k === "pt").concat(imp.rows.filter(r => r.A.k === "none"), imp.rows.filter(r => r.A.k !== "pt" && r.A.k !== "none").sort((a, b) => (b.ok - a.ok) || ((b.diff || 0) - (a.diff || 0))));
   const bar = r => {
     if (!r.ok) { const n = Math.max(0, MIN_OBS - r.nw) + Math.max(0, MIN_OBS - r.nwo); return h("div", { class: "inone" }, h("span", {}, "Not enough data"), h("em", {}, n + " more " + (n === 1 ? "entry" : "entries") + " needed")); }
     const w = Math.min(1, Math.abs(r.diff) / 3) * 50, col = r.diff >= 0.5 ? "var(--rd)" : r.diff <= -0.5 ? "var(--ac)" : "var(--mu)";
     return h("div", { class: "ibar" }, h("i", { class: "mid" }), h("b", { style: "background:" + col + ";" + (r.diff >= 0 ? "left:50%;" : "right:50%;") + "width:" + w + "%" }));
   };
   const pick = r => h("button", { class: "imp" + (r.A.k === "pt" ? " imppt" : "") + (r.A.lvl ? " impsub" : ""), "aria-label": r.A.label + " details", onclick: () => { modal = { type: "ptact", k: r.A.k }; render(); } },
-    h("div", { class: "ih" }, h("b", {}, r.A.lvl ? (TLV.find(t => t[0] === r.A.lvl) || [0, r.A.label])[1] : r.A.label), h("span", {}, r.times + (r.times === 1 ? " session" : " sessions")), h("em", { class: r.ok ? (r.diff >= 0.5 ? "up" : r.diff <= -0.5 ? "dn" : "") : "na" }, r.ok ? sgn(r.diff) : "")),
+    h("div", { class: "ih" }, h("b", {}, r.A.lvl ? (TLV.find(t => t[0] === r.A.lvl) || [0, r.A.label])[1] : r.A.label), h("span", {}, r.A.k === "none" ? r.times + (r.times === 1 ? " day" : " days") : r.times + (r.times === 1 ? " session" : " sessions")), h("em", { class: r.ok ? (r.diff >= 0.5 ? "up" : r.diff <= -0.5 ? "dn" : "") : "na" }, r.ok ? sgn(r.diff) : "")),
     bar(r),
     r.ok && h("div", { class: "isub" }, h("span", {}, "After: " + f1(r.aw)), h("span", {}, "Without: " + f1(r.awo))));
   const subs = imp.rows.filter(r => r.A.lvl), top = rows.filter(r => !r.A.lvl);
@@ -2496,7 +2500,7 @@ function ptActModal(m) {
     sheetHead(A.label),
     h("div", { class: "pamv " + verdict[1] }, h("b", {}, verdict[0])),
     ok && h("div", { class: "pamc" },
-      h("div", {}, h("small", {}, "After " + A.label), h("b", {}, f1(imp.aw))),
+      h("div", {}, h("small", {}, m.k === "none" ? "After doing nothing" : "After " + A.label), h("b", {}, f1(imp.aw))),
       h("div", {}, h("small", {}, "Without"), h("b", {}, f1(imp.awo)))),
     h("div", { class: "pamn" }, rows.length + (rows.length === 1 ? " time" : " times") + " logged"),
     rows.length ? rows.map(r => h("div", { class: "pamr" }, h("b", {}, shortDate(r.d)), h("span", { class: "pamk" }, r.v != null ? "Next morning " + f1(r.v) : "No rating yet"),
@@ -3360,6 +3364,7 @@ const monthName = () => new Date(mm + "-01T00:00:00").toLocaleDateString("en-US"
 const shiftMm = n => { const d = new Date(mm + "-01T00:00:00"); d.setMonth(d.getMonth() + n); mm = d.getFullYear() + "-" + pad(d.getMonth() + 1); reportMo = null; render(); };
 let mBudOpen = null; // the category whose budget slider is open
 let mAmtOpen = null; // the category whose amount drop-down is open
+const mMore = {}; // categories whose full list of spends is showing (otherwise only the newest 5)
 const mAmt = {}; // amount waiting in each spending category (by category id) for its + button
 let amtFill = null; // { cat, v } amount chosen in the picker, waiting for the + button
 // Slider range (dollars) for each spending category, matched by name. Anything else (Other, new categories) is 0 to 100.
@@ -3535,10 +3540,10 @@ function moneyView() {
                   : [h("span", { class: "mcpn" }, "+ Set a monthly budget")]),
               mBudOpen === c.id && budSlider(c, pool)); })(),
           es.length > 0 && h("div", { class: "mgray" },
-            es.map(x => h("div", { class: "ge" }, h("span", { class: "gdt" }, usd0(x.amt) + " · ",
+            (mMore[c.id] ? es : es.slice(0, 5)).map(x => h("div", { class: "ge" }, h("span", { class: "gdt" }, usd0(x.amt) + " · ",
                 h("button", { type: "button", class: "gdb", "aria-label": usd0(x.amt) + " on " + shortDate(x.date) + ": tap to change the date", onclick: () => { modal = { type: "mdate", id: x.id }; renderModal(); } }, shortDate(x.date))),
               h("button", { type: "button", class: "gt", "aria-label": "Remove " + usd0(x.amt) + " from " + c.name, onclick: () => { M.spends = M.spends.filter(y => y !== x); save(); render(); } }, raw(TRASH)))),
-            ));
+            es.length > 5 && h("button", { type: "button", class: "gmore", "aria-expanded": String(!!mMore[c.id]), onclick: () => { if (mMore[c.id]) delete mMore[c.id]; else mMore[c.id] = true; render(); } }, mMore[c.id] ? "Less" : "More")));
       }),
       h("form", { class: "madd sm", onsubmit: e => { e.preventDefault(); const n = catName.value.trim(); if (!n) return; const ai = M.cats.findIndex(c => c.auto); M.cats.splice(ai < 0 ? M.cats.length : ai, 0, { id: uid(), name: n, alloc: null, from: mm }); save(); render(); } },
         catName, h("button", { class: "btn", type: "submit", "aria-label": "Add category" }, "+"))),
@@ -3579,9 +3584,9 @@ function budgetReport(M) {
   const summary = h("div", { class: "brsum" },
     h("div", { class: "brsh" }, h("b", { style: "color:" + toneT(cur.p) }, Math.round(cur.p) + "% of budget used"), live && h("span", { class: "brlive" }, "In progress")),
     h("div", { class: "brstack", role: "img", "aria-label": usd0(cur.tot) + " of " + usd0(cur.bud) + " spent" },
-      h("i", { style: "width:" + (100 * cur.rec / scale) + "%;background:var(--bld)" }), h("i", { style: "width:" + (100 * cur.ev / scale) + "%;background:" + (cur.left < 0 ? "var(--dn)" : "var(--bl)") })),
+      h("i", { style: "width:" + (100 * cur.rec / scale) + "%;background:var(--bld)" }), h("i", { style: "width:" + (100 * Math.max(0, cur.ev - Math.max(0, -cur.left)) / scale) + "%;background:var(--bl)" }), cur.left < 0 && h("i", { style: "width:" + (100 * Math.min(cur.ev, -cur.left) / scale) + "%;background:var(--dn)" })),
     h("div", { class: "brgrp" }, "Spent"),
-    line("var(--bld)", "Recurring", usd0(cur.rec)), line(cur.left < 0 ? "var(--dn)" : "var(--bl)", "Everyday", usd0(cur.ev)),
+    line("var(--bld)", "Recurring", usd0(cur.rec)), line("var(--bl)", "Everyday", usd0(cur.ev)),
     h("div", { class: "brgrp" }, "Budget"),
     line(null, "Overall budget", usd0(cur.bud)),
     h("div", { class: "brrem", style: "--c:" + (cur.left >= 0 ? "var(--c3)" : "var(--dn)") }, h("span", {}, cur.left >= 0 ? "Remaining" : "Over budget"), h("b", {}, usd0(Math.abs(cur.left)))));
