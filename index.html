@@ -997,6 +997,8 @@ body.pt .wen{-webkit-tap-highlight-color:transparent;transition:none}body.pt .we
 .evtop{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:none;--ci:var(--bl)}.evtop{margin:-14px -14px 0;padding:14px 14px 0}.mcard:has(.evtop:active){transform:scale(1.02)}.evtop::after{content:"";position:absolute;top:6px;right:6px;width:4px;height:4px;border-top:1.5px solid var(--ci);border-left:1.5px solid var(--ci);transform:rotate(45deg);opacity:.5;pointer-events:none}.evsum:active{background:color-mix(in srgb,var(--bl) 9%,var(--sf))}.evsum{cursor:pointer}
 .sheet.rcsh{--xc:var(--gy)!important;--xk:var(--gyk)!important}
 .gmore{display:block;margin:6px 0 0;padding:4px 0;background:none;border:0;font:inherit;font-size:13px;font-weight:700;color:var(--blt);-webkit-tap-highlight-color:transparent}.gmore:active{opacity:.6}
+.mlast{font-size:11.5px;color:var(--mu);opacity:.75;margin:0 0 8px;text-align:center}
+.rcsh .rcpnav .lnk{color:var(--gy)!important}
 </style>
 </head>
 <body>
@@ -1508,11 +1510,13 @@ function doneByDate() {
   Object.values(map).forEach(a => a.sort((x, y) => order.indexOf(x) - order.indexOf(y)));
   return map;
 }
-// Recommended workout: the one after the most recent workout done before the selected day (so it only moves on at midnight) (Workout 1, 2, 3, then around again).
+// Recommended workout: the one you have gone longest without (so a missed workout comes back the next day, and it only moves on at midnight). With no history it goes Workout 1, 2, 3 around again.
 function recPlan(t) {
-  const done = doneByDate(); let last = -1, best = "";
-  Object.keys(done).filter(d => d < t).sort().forEach(d => { const i = PLAN.map(p => done[d].includes(p.id)).lastIndexOf(true); if (i >= 0 && d >= best) { best = d; last = i; } });
-  return PLAN[(last + 1) % PLAN.length].id;
+  const done = doneByDate(), lastOn = {}; let recent = -1, best = "";
+  Object.keys(done).filter(d => d < t).sort().forEach(d => { PLAN.forEach((p, i) => { if (done[d].includes(p.id)) { lastOn[p.id] = d; if (d >= best) { best = d; recent = i; } } }); });
+  let pick = null, pd = "~";
+  for (let k = 1; k <= PLAN.length; k++) { const p = PLAN[(recent + k) % PLAN.length], d = lastOn[p.id] || ""; if (pick === null || d < pd) { pick = p; pd = d; } }
+  return pick.id;
 }
 const shiftMonth = n => { const d = new Date(cal.y, cal.m + n, 1); cal = { y: d.getFullYear(), m: d.getMonth() }; render(); };
 
@@ -3512,6 +3516,7 @@ function moneyView() {
           h("span", { class: "mbar evbar" }, other > pool && pool > 0 ? [h("i", { style: "width:" + (100 * pool / other) + "%;background:var(--bl)" }), h("i", { style: "width:" + (100 - 100 * pool / other) + "%;background:var(--dn)" })] : h("i", { style: "width:" + Math.min(100, used) + "%;background:" + (used > 100 ? "var(--dn)" : tn) })),
           live && dl > 0 && h("div", { class: "evday" }, left > 0 ? usd0(Math.floor(left / dl)) + " a day for the " + (dl === 1 ? "last day" : "last " + dl + " days") : "No everyday money left this month")); })()),
       overBud > 0 && h("div", { class: "mpool over" }, "Budgets add up to " + usd0(budSum) + ", " + usd0(overBud) + " more than your " + usd0(pool) + " everyday budget"),
+      (() => { const last = M.spends.filter(x => x.at).sort((x, y) => y.at.localeCompare(x.at))[0]; if (!last) return null; const lc = M.cats.find(c => c.id === last.cat), d = new Date(last.at), ds = isNaN(d) ? last.date : d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); return h("div", { class: "mlast" }, "Last entry: " + usd0(last.amt) + " · " + (lc ? lc.name : "Other") + " · " + shortDate(ds)); })(),
       catsFor(M, mm).map(c => {
         const es = monthSpends(c.id).sort((x, y) => y.date.localeCompare(x.date) || (y.at || "").localeCompare(x.at || ""));
         // The amount box opens a popup with quick amounts and a spot to type your own.
@@ -3977,7 +3982,7 @@ function dailyView() {
     pctRow("PT this week", ptPct, "var(--gy)", "PT"),
     pctRow("Push-ups this week", puPct, "var(--gy)", "push-up"));
   // ----- Workouts (green) -----
-  const pid = recPlan(t), p = PLAN.find(x => x.id === pid), wOn = isChecked(pid, t), others = PLAN.filter(x => x.id !== pid && isChecked(x.id, t));
+  const pid0 = recPlan(t), doneT = PLAN.filter(x => isChecked(x.id, t)), pid = isChecked(pid0, t) || !doneT.length ? pid0 : doneT[0].id, p = PLAN.find(x => x.id === pid), wOn = isChecked(pid, t), others = PLAN.filter(x => x.id !== pid && isChecked(x.id, t));
   const restW = state.restW = state.restW || {}, restC = state.restC = state.restC || {}, REST_MAX = 7 - GOAL;
   const rk0 = new Date(t + "T00:00:00"); rk0.setDate(rk0.getDate() - wdm(rk0));
   const inWk = d => { const x = new Date(d + "T00:00:00"); return x >= rk0 && x < new Date(rk0.getFullYear(), rk0.getMonth(), rk0.getDate() + 7); };
