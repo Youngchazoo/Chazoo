@@ -2087,7 +2087,7 @@ function catOptModal() {
   return h("div", { class: "cox" },
     h("div", { class: "coxr" }, inp,
       h("button", { type: "button", class: "coxs", "aria-label": "Save the new name", onclick: save1 }, raw('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')),
-      h("button", { type: "button", class: "coxd", "aria-label": "Delete " + c.name, onclick: () => { M.cats = M.cats.filter(x => x !== c); M.spends = M.spends.filter(x => x.cat !== c.id); modal = null; save(); render(); } }, raw(TRASH))));
+      h("button", { type: "button", class: "coxd", "aria-label": "Delete " + c.name, onclick: () => { retireCat(M, c, mm); modal = null; save(); render(); } }, raw(TRASH))));
 }
 // Double-tapped record: type what it really is and tap the check, or tap the trash to clear it (then the usual Delete? No / Yes window).
 function mxDelModal() {
@@ -3508,7 +3508,13 @@ function dragCat(el, pid, y0, M, mo, c0) {
   move({ clientY: y0 }); moved = false;
   if (c0) still = setTimeout(() => { if (moved) return; end(); modal = { type: "mcatopt", id: c0.id }; renderModal(); }, 450); // held still the whole time: rename or delete
 }
-const catsFor = (M, mo) => M.cats.filter(c => !c.from || c.from <= mo);
+// A removed category is only hidden from that month onward (c.gap = [[firstHiddenMonth, lastHiddenMonth or null]]); its spends are kept, earlier months still show it, and adding the same name again later brings it back under the same history.
+const monthBefore = mo => { let y = +mo.slice(0, 4), m = +mo.slice(5, 7) - 1; if (m < 1) { y--; m = 12; } return y + "-" + String(m).padStart(2, "0"); };
+const hiddenIn = (c, mo) => (c.gap || []).some(g => g[0] <= mo && (g[1] == null || mo <= g[1]));
+const catsFor = (M, mo) => M.cats.filter(c => (!c.from || c.from <= mo) && (!hiddenIn(c, mo) || M.spends.some(x => x.cat === c.id && x.date.slice(0, 7) === mo)));
+const retireCat = (M, c, mo) => { if (!M.spends.some(x => x.cat === c.id)) { M.cats = M.cats.filter(x => x !== c); return; } c.gap = (c.gap || []).filter(g => g[0] < mo).map(g => g[1] == null || g[1] >= mo ? [g[0], null] : g); c.gap.push([mo, null]); };
+const findRetired = (M, name, mo) => { const n = name.trim().toLowerCase(), vis = catsFor(M, mo); return M.cats.find(c => !c.auto && c.name.trim().toLowerCase() === n && !vis.includes(c)); };
+const reviveCat = (c, mo) => { c.gap = (c.gap || []).filter(g => g[0] < mo).map(g => g[1] == null || g[1] >= mo ? [g[0], monthBefore(mo)] : g); if (c.from && c.from > mo) c.from = mo; setBudOf(c, mo, 0); };
 // A category budget belongs to a month and carries forward: changing it in a month changes that month and later ones, never earlier ones. (c.budBy = { "0000-00": the budget before any change, "YYYY-MM": new budget from that month })
 const budOf = (c, mo) => { const B = c.budBy; if (!B) return c.budget || 0; const k = Object.keys(B).filter(x => x <= mo).sort().pop(); return k ? B[k] : (c.budget || 0); };
 const setBudOf = (c, mo, v) => { const B = c.budBy || (c.budBy = { "0000-00": c.budget || 0 }); Object.keys(B).forEach(k => { if (k > mo) delete B[k]; }); B[mo] = v > 0 ? v : 0; delete c.budgetDemo; };
@@ -3552,7 +3558,7 @@ function monthBudModal() {
   otherR.addEventListener("input", () => { if (!trim) return; const v = Math.max(0, Math.min(Number(otherR.value), rem0)); pool = poolStart - (rem0 - v); pin.value = String(Math.round(pool)); paints.forEach(f => f()); sync(); });
   listEl.addEventListener("click", exitTrim);
   const nn = h("input", { class: "n", placeholder: "New item", "aria-label": "New item name" });
-  const addItem = () => { const n = nn.value.trim(); if (!n) return; const ai = M.cats.findIndex(c => c.auto); const c = { id: uid(), name: n, alloc: null, from: mo }; M.cats.splice(ai < 0 ? M.cats.length : ai, 0, c); draft[c.id] = 0; nn.value = ""; save(); build(); };
+  const addItem = () => { const n = nn.value.trim(); if (!n) return; const ai = M.cats.findIndex(c => c.auto); const old = findRetired(M, n, mo); let c; if (old) { reviveCat(old, mo); c = old; } else { c = { id: uid(), name: n, alloc: null, from: mo }; M.cats.splice(ai < 0 ? M.cats.length : ai, 0, c); } draft[c.id] = 0; nn.value = ""; save(); build(); };
   nn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addItem(); } };
   build();
   bsmEl = h("div", { class: "bsm" },
@@ -3646,7 +3652,7 @@ function moneyView() {
               h("button", { type: "button", class: "gt", "aria-label": "Remove " + usd0(x.amt) + " from " + c.name, onclick: () => { M.spends = M.spends.filter(y => y !== x); save(); render(); } }, raw(TRASH)))),
             es.length > 5 && h("button", { type: "button", class: "gmore", "aria-expanded": String(!!mMore[c.id]), onclick: () => { if (mMore[c.id]) delete mMore[c.id]; else mMore[c.id] = true; render(); } }, mMore[c.id] ? "Less" : "More")));
       }),
-      h("form", { class: "madd sm", onsubmit: e => { e.preventDefault(); const n = catName.value.trim(); if (!n) return; const ai = M.cats.findIndex(c => c.auto); M.cats.splice(ai < 0 ? M.cats.length : ai, 0, { id: uid(), name: n, alloc: null, from: mm }); save(); render(); } },
+      h("form", { class: "madd sm", onsubmit: e => { e.preventDefault(); const n = catName.value.trim(); if (!n) return; const ai = M.cats.findIndex(c => c.auto), old = findRetired(M, n, mm); if (old) reviveCat(old, mm); else M.cats.splice(ai < 0 ? M.cats.length : ai, 0, { id: uid(), name: n, alloc: null, from: mm }); save(); render(); } },
         catName, h("button", { class: "btn", type: "submit", "aria-label": "Add category" }, "+"))),
     budgetReport(M));
 }
