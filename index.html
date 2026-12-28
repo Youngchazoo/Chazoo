@@ -994,11 +994,77 @@ body.pt .wen{border-color:var(--rd);color:var(--rdt)}
 body.pt .wen{-webkit-tap-highlight-color:transparent;transition:none}body.pt .wen:active{background:var(--rd);color:var(--rdk)}body.pt .wereset{border-color:var(--rd);color:var(--rdt);background:var(--sf)}body.pt .wereset:active{background:var(--rd);color:var(--rdk)}
 .dcard:not(.dpt):not(.dcompact) .dbtns{margin-top:10px}.dcard .dgo{top:6px;height:24px}
 .evopen svg{color:var(--ac);opacity:.7}.evsum{cursor:pointer;-webkit-tap-highlight-color:transparent}.evsum:active{background:color-mix(in srgb,var(--bl) 22%,var(--bg))}
-.evtop{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:none;--ci:var(--bl)}.evtop{margin:-14px -14px 0;padding:14px 14px 0}.mcard:has(.evtop:active){transform:scale(1.02)}.evtop::after{content:"";position:absolute;top:6px;right:6px;width:4px;height:4px;border-top:1.5px solid var(--ci);border-left:1.5px solid var(--ci);transform:rotate(45deg);opacity:.5;pointer-events:none}.evsum:active{background:color-mix(in srgb,var(--bl) 9%,var(--sf))}.evsum{cursor:pointer}
+.evtop{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:none;--ci:var(--bl)}.evtop{margin:-14px -14px 0;padding:14px 14px 0}.mcard:has(.evtop:active){transform:scale(1.02,1.002)}.evtop::after{content:"";position:absolute;top:6px;right:6px;width:4px;height:4px;border-top:1.5px solid var(--ci);border-left:1.5px solid var(--ci);transform:rotate(45deg);opacity:.5;pointer-events:none}.evsum:active{background:color-mix(in srgb,var(--bl) 9%,var(--sf))}.evsum{cursor:pointer}
 .sheet.rcsh{--xc:var(--gy)!important;--xk:var(--gyk)!important}
 .gmore{display:block;margin:6px 0 0;padding:4px 0;background:none;border:0;font:inherit;font-size:13px;font-weight:700;color:var(--blt);-webkit-tap-highlight-color:transparent}.gmore:active{opacity:.6}
 .mlast{font-size:11.5px;color:var(--mu);opacity:.75;margin:0 0 8px;text-align:center}
 .rcsh .rcpnav .lnk{color:var(--gy)!important}
+.abub{position:fixed;z-index:91;width:min(236px,calc(100vw - 16px));box-sizing:border-box;background:var(--sf);color:var(--ink);border-radius:14px;padding:9px;border:1px solid var(--ln);box-shadow:0 10px 30px rgba(0,0,0,.25);animation:abin .16s ease-out;transform-origin:top center}
+.abub.up{transform-origin:bottom center}
+@keyframes abin{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+.abcar{position:absolute;top:-7px;width:12px;height:12px;margin-left:-6px;background:var(--sf);border-top:1px solid var(--ln);border-left:1px solid var(--ln);transform:rotate(45deg)}
+.abub.up .abcar{top:auto;bottom:-7px;transform:rotate(225deg)}
+.abg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.abc{min-height:38px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--bl) 35%,transparent);background:color-mix(in srgb,var(--bl) 9%,var(--sf));color:var(--blt);font:inherit;font-size:14px;font-weight:700;padding:0;-webkit-tap-highlight-color:transparent}
+.abc{transition:none}.abc:active{transform:scale(1.06)}
+.abr{display:flex;align-items:center;gap:4px;margin-top:8px}
+.abin{flex:1;min-width:0;width:0;box-sizing:border-box;height:36px;font:inherit;font-size:15px;font-weight:700;padding:0 8px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink)}.abin:focus{outline:none;border-color:var(--bl)}
+.abx{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--mu);display:grid;place-items:center;padding:0;transition:none;-webkit-tap-highlight-color:transparent}.abx:active{transform:scale(1.06)}
+.abk{flex:none;width:36px;height:36px;border-radius:10px;border:0;background:var(--bl);color:var(--blk);display:grid;place-items:center;padding:0;transition:none;-webkit-tap-highlight-color:transparent}.abk:active{background:color-mix(in srgb,var(--bl) 55%,#000)}
+@media (prefers-reduced-motion:reduce){.abub{animation:none}}
+.bssubr{display:flex;align-items:center;justify-content:space-between;gap:8px}.bssubr .bssub{margin:0}
+.bsavb{flex:none;width:36px;height:36px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--bl) 35%,transparent);background:transparent;color:var(--blt);display:grid;place-items:center;padding:0;transition:none;-webkit-tap-highlight-color:transparent}
+.bsavb:active{transform:scale(1.06)}.bsm.bsavg-on .bsavb{background:var(--bl);color:var(--blk);border-color:var(--bl)}
+.bsavg{display:none;font-size:12.5px;font-style:normal;font-weight:400;color:var(--mu);margin-left:8px}.bsm.bsavg-on .bsavg{display:inline}
+.cardx.exdone{background:color-mix(in srgb,var(--c) 28%,var(--sf));border-color:color-mix(in srgb,var(--c) 50%,var(--ln))}
+.cardx{transition:transform .18s ease,background-color .35s ease}
+.bkarr{display:grid;place-items:center;min-width:48px;min-height:48px;margin-left:-10px;padding:0;-webkit-tap-highlight-color:transparent}.bkarr:active{transform:scale(1.1)}
+/* Quadriceps / bridge card: quiet weights, then a timer section of its own */
+body .rpqp .rpl{margin:12px 0 8px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
+body .rpqp .rpl .rpwcur{margin-left:10px;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--rdt)}
+body .rpqp .rpwg{gap:6px;margin:0}
+body .rpqp .rpwg button{height:32px;border-radius:9px;border:0;background:var(--bg);color:var(--mu);font-size:13.5px;font-weight:600}
+body .rpqp .rpwg button.on:not(.fix){background:color-mix(in srgb,var(--rd) 18%,var(--sf));color:var(--rdt);box-shadow:inset 0 0 0 1.5px var(--rd)}
+body .rpqp .rpwg.run button.on:not(.fix),body .rpqp .rpwg button.on.fix{background:var(--rd);color:var(--rdk);box-shadow:none}
+body .rpqp .rptm.pick{display:block;margin-top:16px;padding-top:6px;border-top:1px solid var(--ln)}
+body .rpqp .rptm.pick::before{content:"Timer";display:block;margin:10px 0 4px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
+body .rpqp .rptm.pick>.rptd{display:block;background:none;border-radius:0;padding:0;margin:0 0 12px;text-align:center;font-size:38px;line-height:1.1;font-weight:700}
+body .rpqp .rptm.pick .rptt{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto auto;grid-auto-flow:row;gap:6px;background:none;padding:0;margin:0}
+body .rpqp .rptm.pick .rptt button{height:32px;border-radius:9px;border:0;background:var(--bg);color:var(--mu);font-size:13px;font-weight:600;padding:0}
+body .rpqp .rptm.pick .rptt button.on:not(.rpstart){background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rd)}
+body .rpqp .rptm.pick.run .rptt button.on:not(.rpstart){background:var(--sf);color:var(--rdt);box-shadow:inset 0 0 0 1.5px var(--rd);opacity:1}
+body .rpqp .rptm.pick .rptt button.rpstart{grid-column:1/-1;height:46px;margin-top:6px;border-radius:12px;font-size:16px}
+body .rpqp .rptm.pick .rptt button.rpstart svg{width:20px;height:20px}
+body .rpqp .rptm.pick .rptt button.rpstart{background:var(--rd);color:var(--rdk);box-shadow:none}
+body .rpqp .rptm.pick .rptt button.rpstart.on:not(:active){background:color-mix(in srgb,var(--rd) 18%,var(--sf));color:var(--rdt);box-shadow:none}
+body .rpqp .rptm.pick{border-radius:0}
+/* B: one-line weight strip; timer ring with the presets and Start beside it */
+body .rpqp .rpwg{display:flex;grid-template-columns:none;overflow-x:auto;gap:6px;position:relative;padding:0 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+body .rpqp .rpwg::-webkit-scrollbar{display:none}
+body .rpqp .rpwg button{flex:none;height:36px;min-width:50px;padding:0 14px;border-radius:99px;font-size:14px}
+body .rpqp .rptm.pick{display:flex;align-items:center;gap:16px}
+body .rpqp .rptm.pick::before{display:none}
+body .rpqp .rptm.pick>.rpring{position:relative;flex:none;width:104px;height:104px;margin:6px 0}
+.rpring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.rpring circle{fill:none;stroke-width:7}.rpring .rpr0{stroke:var(--bg)}.rpring .rpr1{stroke:var(--rd);stroke-linecap:round;transition:stroke-dashoffset .25s linear}.rpring.old .rpr1{stroke:var(--ln)}
+body .rpqp .rptm.pick .rpring>.rptd{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:25px;line-height:1}
+body .rpqp .rptm.pick .rptt{flex:1;min-width:0;grid-template-columns:repeat(3,1fr);gap:6px}
+body .rpqp .rptm.pick .rptt button{height:30px;font-size:12.5px}
+body .rpqp .rptm.pick .rptt button.rpstart{height:42px;margin-top:4px;font-size:15px}
+body .rpqp .rptm.pick .rptt button.rpstart svg{width:18px;height:18px}
+/* weights: 5 over 5 again; timer lengths: faded red when picked, solid red once running */
+body .rpqp .rpwg{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible;gap:6px;padding:0}
+body .rpqp .rpwg button{min-width:0;height:34px;padding:0;border-radius:99px;font-size:14px}
+body .rpqp .rptm.pick .rptt button.on:not(.rpstart){background:color-mix(in srgb,var(--rd) 18%,var(--sf));color:var(--rdt);box-shadow:inset 0 0 0 1.5px var(--rd);opacity:1}
+body .rpqp .rptm.pick.run .rptt button.on:not(.rpstart){background:var(--rd);color:var(--rdk);box-shadow:none;opacity:1}
+body .rpqp .rptm.rpfix{display:flex;align-items:center;gap:16px;background:none;padding:0;min-height:0;border-radius:0}
+body .rpqp .rptm.rpfix>.rpring{position:relative;flex:none;width:104px;height:104px;margin:6px 0}
+body .rpqp .rptm.rpfix .rpring>.rptd{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:25px;line-height:1;background:none}
+body .rpqp .rptm.rpfix .rpgo{flex:1;width:auto;min-width:0;height:46px;min-height:0;border-radius:12px;font-size:16px;display:flex;align-items:center;justify-content:center}
+body .rpqp .rptm.rpfix .rpgo svg{width:20px;height:20px}
+body .rpqp .rptm.rpfix .rpgo:not(.on){background:var(--rd);color:var(--rdk);border:0}
+body .rpqp .rpwg.run button:disabled:not(.on){opacity:.5}
+.bsherow{display:flex;align-items:stretch;gap:8px;margin:6px 0 8px}.bsherow .bshero{flex:1;min-width:0;margin:0}.bsherow .bsavb{width:48px;height:auto;border-radius:12px}
 </style>
 </head>
 <body>
@@ -1475,6 +1541,7 @@ function clearAll() {
 
 let cview = false, cgoal = null; // Calisthenics: cview = picture page, cgoal = chosen goal id (null = the recommended one)
 const cd = () => selDate; // Calisthenics works on the day selected in the calendar (shared with Workouts)
+let wkKeep = null; // the workout page you had open when you left the Workouts tab, so it is still open when you come back
 let wk = null, viewDate = today(), selDate = today(), modal = null, lastTap = { ds: "", t: 0 }, popTap = { k: "", t: 0 };
 let pickFill = null; // { ex, w, r } chosen in a picker popup, waiting to be added as a set
 const range9 = (start, step) => Array.from({ length: 10 }, (_, i) => start + step * i); // ten weights (two even rows of five)
@@ -1493,7 +1560,7 @@ const fmtOf = ex => fmtsOf(ex).includes(fmtSel[ex]) ? fmtSel[ex] : "f310";
 let pressTimer = 0, suppressClick = false;
 let cal = { y: new Date().getFullYear(), m: new Date().getMonth() };
 
-const backBtn = () => h("button", { class: "lnk", "aria-label": "Back", onclick: () => { wk = null; selDate = viewDate; const d = new Date(selDate + "T00:00:00"); cal = { y: d.getFullYear(), m: d.getMonth() }; render(); scrollTo(0, 0); } }, "‹ Back");
+const backBtn = () => h("button", { class: "lnk bkarr", "aria-label": "Back", onclick: () => { wk = null; selDate = viewDate; const d = new Date(selDate + "T00:00:00"); cal = { y: d.getFullYear(), m: d.getMonth() }; render(); scrollTo(0, 0); } }, raw('<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'));
 function openWorkout(id, date) { wk = id; viewDate = date || selDate; render(); scrollTo(0, 0); }
 
 // ---------- Calendar ----------
@@ -1631,10 +1698,10 @@ function exCard(p, id, name, s, opts) {
   const groups = [];
   sets.forEach(row => { const g = groups[groups.length - 1]; if (g && g.x.weight === row.x.weight && g.x.reps === row.x.reps) g.idx.push(row.i); else groups.push({ x: row.x, idx: [row.i] }); });
   const nt = opts && opts.note && state.vnotes && (state.vnotes[id] || "").trim();
-  return h("div", { class: "card cardx" + (popK ? " cpop" : "") },
+  return h("div", { class: "card cardx" + (sets.length ? " exdone" : "") + (popK ? " cpop" : "") },
     nt && h("div", { class: "vnl" }, nt),
     h("div", { class: "row exh" }, icon(id, 46, name), h("span", { class: "exbs" },
-      opts && opts.note && h("button", { class: "iconbtn", "aria-label": name + ": note", onclick: () => { modal = { type: "vnote", ex: id, name }; renderModal(); } }, raw(NOTEI), state.vnotes && state.vnotes[id] && h("span", { class: "ndot" })),
+      opts && opts.note && h("button", { class: "iconbtn", "aria-label": name + ": note", onclick: () => { modal = { type: "vnote", ex: id, name }; renderModal(); } }, raw(NOTEI)),
       h("button", { class: "iconbtn", "aria-label": name + ": change the weights", onclick: () => { modal = { type: "wedit", ex: id, name }; renderModal(); } }, raw(PICKI)),
       h("button", { class: "iconbtn", "aria-label": name + " progress" + (newN ? " (" + newN + " new)" : ""), onclick: e => { if (newN) { delete state.chartNew[id]; save(); const nb = e.currentTarget.querySelector(".nbadge"); if (nb) nb.remove(); } modal = { type: "prog", ex: id, name, b: lastBucket(id), r: 30 }; renderModal(); } }, raw(CHART), newN > 0 && h("span", { class: "nbadge" }, "+" + newN)))),
     h("div", { class: "maxes", style: "--n:" + marksOf(id).length }, marksOf(id).map(stat)),
@@ -1799,12 +1866,6 @@ function workoutView(p) {
   const shift = n => { const d = new Date(viewDate + "T00:00:00"); d.setDate(d.getDate() + n); setDate(dstr(d)); };
   const openCal = () => { const d = new Date(viewDate + "T00:00:00"); cal = { y: d.getFullYear(), m: d.getMonth() }; selDate = viewDate; wdateOpen = true; modal = { type: "wdate" }; renderModal(); };
   return h("section", { style: "--c:" + p.color },
-    h("div", { class: "hhead" }, backBtn(),
-      h("button", { class: "iconbtn trash", style: "margin-top:0", "aria-label": "Clear this day", disabled: !wkHasData(p, viewDate), onclick: () => clearWorkout(p) }, raw(TRASH))),
-    h("div", { class: "datebar" },
-      h("button", { class: "navb", "aria-label": "Previous day", onclick: () => shift(-1) }, "‹"),
-      h("button", { type: "button", class: "datepick", "aria-label": longDate(viewDate) + ": choose a date", onclick: openCal }, h("b", {}, longDate(viewDate))),
-      h("button", { class: "navb", "aria-label": "Next day", onclick: () => shift(1) }, "›")),
     p.ex.map(e => exSlot(p, e, s)));
 }
 
@@ -1940,6 +2001,33 @@ function openAmtPop(c, anchor, store) {
   const r = anchor.getBoundingClientRect(), w = pop.offsetWidth, ph = pop.offsetHeight;
   pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + "px";
   pop.style.top = (r.top - ph - 8 >= 8 ? r.top - ph - 8 : r.bottom + 8) + "px";
+}
+// Bubble that drops down from the amount box: tap quick amounts to add them up, or type an exact amount. Tap anywhere else (or the check) to close.
+function openAmtBubble(c, anchor) {
+  closeAmtPop();
+  const cur = () => mAmt[c.id] || 0;
+  const sync = () => { const a = cur(), sp = anchor.querySelector("span"); if (sp) sp.textContent = a ? "$" + a : "$"; anchor.classList.toggle("has", !!a); };
+  const set = v => { v = Math.max(0, Math.round(v * 100) / 100); if (v > 0) mAmt[c.id] = v; else delete mAmt[c.id]; sync(); };
+  const inp = h("input", { type: "text", inputmode: "decimal", class: "abin", placeholder: "", "aria-label": "Type an exact amount", autocomplete: "off", name: "abin-x", value: cur() ? String(cur()) : "" });
+  inp.addEventListener("input", () => set(numOf(inp.value)));
+  inp.addEventListener("focus", () => { apOpenedAt = Date.now(); });
+  const done = () => { closeAmtPop(); render(); };
+  inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); done(); } };
+  const caret = h("i", { class: "abcar" });
+  const pop = h("div", { class: "abub", role: "dialog", "aria-label": c.name + " amount" }, caret,
+    h("div", { class: "abg" }, [1, 5, 10, 20, 50, 100].map(n => h("button", { type: "button", class: "abc", "aria-label": "Add $" + n, onclick: () => { set(cur() + n); inp.value = ""; } }, "+$" + n))),
+    h("div", { class: "abr" }, inp,
+      h("button", { type: "button", class: "abx", "aria-label": "Clear the amount", onclick: () => { set(0); inp.value = ""; } }, raw('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>')),
+      h("button", { type: "button", class: "abk", "aria-label": "Done", onclick: done }, raw('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'))));
+  const back = h("div", { class: "apback", onclick: done });
+  back.id = "apback"; pop.id = "apop";
+  document.body.append(back, pop); apOpenedAt = Date.now();
+  const r = anchor.getBoundingClientRect(), w = pop.offsetWidth, ph = pop.offsetHeight;
+  const left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+  const below = r.bottom + 10 + ph <= innerHeight - 8 || r.top - ph - 10 < 8;
+  pop.style.left = left + "px"; pop.style.top = (below ? r.bottom + 10 : r.top - ph - 10) + "px";
+  caret.style.left = Math.max(14, Math.min(w - 14, r.left + r.width / 2 - left)) + "px";
+  if (!below) pop.classList.add("up");
 }
 function closeAmtPop() { for (const id of ["apback", "apop"]) { const e = document.getElementById(id); if (e) e.remove(); } }
 let apOpenedAt = 0;
@@ -2906,9 +2994,9 @@ function rpCircles(d, onchg, o) {
   const pc = cur < 0 ? n : cur, pv = rpPrev.get(d), grow = pv != null && pc > pv ? pc - 1 : -1; rpPrev.set(d, pc);
   const mk = (on, i) => {
     const cls = "rpc" + (on ? " on" : "") + (i === cur ? " cur" : "") + (i === cur && d.half ? " half" : "") + (i === cur && (!o.static || o.view == null) ? " ring" : "") + (o.view != null && i === o.view ? " sel" : "") + (i === grow ? " grow" : "");
-    if (o.static) return h("div", { class: cls }, h("i", {}));
+    if (o.static) { const can = o.pick && (on || i === cur); return can ? h("button", { type: "button", class: cls, "aria-label": "Show set " + (i + 1), onclick: () => o.pick(i) }, h("i", {})) : h("div", { class: cls }, h("i", {})); } // a finished bar can be tapped to look at that set (and undo it)
     return h("button", { type: "button", class: cls, "aria-pressed": String(on), "aria-label": "Set " + (i + 1) + (on ? " done" : ""),
-      onclick: () => { if (cur >= 0 && i > cur) return; d.done[i] = !d.done[i]; save(); onchg ? onchg() : render(); } }, h("i", {}));
+      onclick: () => { if (cur >= 0 && i > cur) return; if (o.pickDone && on) { o.pickDone(i); return; } d.done[i] = !d.done[i]; save(); onchg ? onchg() : render(); } }, h("i", {}));
   };
   const bars = h("div", { class: "rpcs", style: "--n:" + n }, d.done.map(mk));
   const txt = v => v != null && v !== cur ? "Set " + (v + 1) + " of " + n + (o.sub && o.sub(v) ? " · " + o.sub(v) : "") : cnt + " of " + n + " completed";
@@ -2918,7 +3006,7 @@ function rpCircles(d, onchg, o) {
   return w;
 }
 // Countdown timer for the 30-45 second holds. Pick a length, press Start; it beeps at the end and ticks off the next set.
-const RP_TIMES = [[30, "0:30"], [45, "0:45"], [60, "1:00"], [90, "1:30"], [120, "2:00"]];
+const RP_TIMES = [[30, "0:30"], [45, "0:45"], [60, "1:00"], [90, "1:30"], [120, "2:00"], [180, "3:00"]];
 // A soft two-note chime when a timer ends. The browser only allows sound after a tap, so the Start button wakes it up first.
 let rpAC = null;
 function rpWake() { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; rpAC = rpAC || new AC(); if (rpAC.state === "suspended") rpAC.resume(); } catch (x) {} }
@@ -2970,7 +3058,8 @@ function rpBeep() {
   } catch (x) {}
 }
 function rpTmLeft() { return rpTm ? Math.max(0, rpTm.dur - (Date.now() - rpTm.t0) / 1000) : 0; }
-function rpTimer(key, d, e, old, gate) { // old = a finished set viewed again: same look, chips locked, Undo where Start was
+const RING_C = 2 * Math.PI * 46, rpSqV = {}, rpWsc = {}; // rpSqV: the finished set you are looking at on a timed exercise, by exercise key // rpWsc: how far each weight strip is scrolled
+function rpTimer(key, d, e, old, gate, ringed) { // old = a finished set viewed again: same look, chips locked, Undo where Start was
   const r = rp(), dur = old ? old.dur : e.tfix || r.tdur || 30, mine = !old && rpTm && rpTm.key === key;
   const big = h("b", { class: "rptd" }); if (!old) big.setAttribute("data-rptd", key); big.textContent = old && !dur ? "0:00" : fmtT(mine ? Math.ceil(rpTmLeft()) : dur);
   const go = () => {
@@ -2978,10 +3067,11 @@ function rpTimer(key, d, e, old, gate) { // old = a finished set viewed again: s
     if (gate && !gate()) return; // a weight has to be picked first
     rpWake(); rpTm = { key, dur, t0: Date.now(), d }; render();
   };
-  const sb = old ? h("button", { type: "button", class: "btn rpgo rpstart", onclick: old.undo }, "Undo")
+  const sb = old ? h("button", { type: "button", class: "btn rpgo rpstart", "aria-label": "Undo this set", onclick: old.undo }, raw('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>'))
     : h("button", { type: "button", class: "btn rpgo rpstart" + (mine ? " on" : ""), "aria-label": mine ? "Stop" : "Start", onclick: go }, raw(mine ? STOP : PLAY));
-  if (e.tfix) return h("div", { class: "rptm" }, h("div", { class: "rptr" }, big, sb));
-  return h("div", { class: "rptm pick" + (mine ? " run" : "") }, big,
+  const ring = ringed ? h("div", { class: "rpring" + (old ? " old" : "") }, raw('<svg viewBox="0 0 104 104" aria-hidden="true"><circle class="rpr0" cx="52" cy="52" r="46"/><circle class="rpr1" cx="52" cy="52" r="46" stroke-dasharray="' + RING_C.toFixed(2) + '" style="stroke-dashoffset:' + (mine ? (RING_C * (1 - rpTmLeft() / dur)).toFixed(2) : 0) + '"' + (mine ? ' data-rpring="' + key + '"' : '') + '/></svg>'), big) : big;
+  if (e.tfix) return ringed ? h("div", { class: "rptm rpfix" + (mine ? " run" : "") }, ring, sb) : h("div", { class: "rptm" }, h("div", { class: "rptr" }, big, sb));
+  return h("div", { class: "rptm pick" + (mine ? " run" : "") }, ring,
     h("div", { class: "rptt", role: "group", "aria-label": "Timer length" }, RP_TIMES.map(([sec, lab]) => { const pr = { type: "button", class: sec === dur ? "on" : "", "aria-pressed": String(sec === dur) }; if (old || mine) pr.disabled = ""; else pr.onclick = () => { r.tdur = sec; save(); render(); }; return h("button", pr, lab); }), sb));
 }
 function rpKeyDate(key) { // the day a timer belongs to: the day viewed, or the day the session was started (so a session that crosses midnight stays on its first day)
@@ -2992,6 +3082,7 @@ function rpTimerTick() {
   const r = rp();
   if (rpTm && rpTmLeft() <= 0) { const t = rpTm; rpTm = null; rpBeep(); const i = t.d.done.findIndex(x => !x); if (i >= 0 && !(t.d.v === "Single-leg leg press" && t.d.ws)) { t.d.done[i] = true; if (t.d.hs) t.d.hs[i] = t.dur; } if (t.d.v === "Single-leg leg press" && t.d.ws) { const lw = t.d.cw; if (lw != null && i >= 0) { if (!t.d.half) t.d.half = true; else { t.d.done[i] = true; t.d.ws[i] = lw; if (t.d.hs) t.d.hs[i] = t.dur; t.d.half = false; } if (LEG_OPTS.some(o => o[0] === t.dur)) { const lid = uid(); legLog().push({ id: lid, at: new Date().toISOString(), date: rpKeyDate(t.key), w: lw, s: t.dur }); (t.d.lg = t.d.lg || []).push(lid); } } } save(); render(); return; }
   if (r.run) { const rk = r.run.key.split("-"), dd = (r.draft[rk[0] + "-" + rk[1]] || {})[rk[2]]; if (dd && (dd[r.run.side] || 0) + (Date.now() - r.run.t0) / 1000 >= 180) { rpStopRun(); rpBeep(); save(); render(); return; } }
+  document.querySelectorAll("[data-rpring]").forEach(el => { if (rpTm && el.getAttribute("data-rpring") === rpTm.key) el.style.strokeDashoffset = (RING_C * (1 - rpTmLeft() / rpTm.dur)).toFixed(2); });
   document.querySelectorAll("[data-rptd]").forEach(el => { if (rpTm && el.getAttribute("data-rptd") === rpTm.key) el.textContent = fmtT(Math.ceil(rpTmLeft())); });
   document.querySelectorAll("[data-rpt]").forEach(el => { const [key, side] = el.getAttribute("data-rpt").split("|"), d = el._d, run = r.run; if (!d) return; const s = (d[side] || 0) + (run && run.key === key && run.side === side ? (Date.now() - run.t0) / 1000 : 0); el.textContent = fmtT(s); const bar = el.closest(".rpside").querySelector("i b"); if (bar) bar.style.width = Math.min(100, 100 * s / 180) + "%"; });
 }
@@ -3032,19 +3123,21 @@ function rpQuadLeg(key, d, e, wt) { // wt = false: no weights (foam roller bridg
   const popv = rpPop; rpPop = null;
   const logW = v => { d.cw = v; rpPop = d.cw; save(); render(); };
   const undo = i => { d.half = false; d.done[i] = false; if (W) { d.ws[i] = null; d.cw = null; } d.hs[i] = null; save(); render(); };
-  const top = rpCircles(d, null, { static: true, view: j, sub: i => W && d.ws[i] != null ? d.ws[i] + " lb" : "" });
+  const top = rpCircles(d, null, { static: true, view: j, pick: i => goTo(i), sub: i => W && d.ws[i] != null ? d.ws[i] + " lb" : "" });
   const panel = idx => {
     const isCur = idx === cur;
     const gate = () => { if (!W || d.cw != null) return true; grid.classList.remove("need"); void grid.offsetWidth; grid.classList.add("need"); return false; };
-    const bottom = rpTimer(key, d, e, isCur ? null : { dur: d.hs[idx] || e.tfix || 0, undo: () => undo(idx) }, gate);
+    const bottom = rpTimer(key, d, e, isCur ? null : { dur: d.hs[idx] || e.tfix || 0, undo: () => undo(idx) }, gate, true);
     if (!W) return h("div", { class: "rpqp" }, bottom);
     const grid = h("div", { class: "rpwg" + (running && isCur ? " run" : ""), role: "group", "aria-label": "Weight (" + UNIT + ")" }, rpWeights().map(v => {
       const on = isCur ? d.cw === v : d.ws[idx] === v;
       const pr = { type: "button", class: (on ? "on " : "") + (isCur ? "" : "fix ") + (isCur && popv === v ? "pop" : "") };
-      if (isCur) pr.onclick = () => logW(v); else pr.disabled = "";
+      if (isCur && !running) pr.onclick = () => logW(v); else pr.disabled = ""; // once the timer runs the weight is locked in too
       return h("button", pr, String(v));
     }));
-    return h("div", { class: "rpqp" }, h("div", { class: "rpl rplr" }, h("span", {}, "Weight (" + UNIT + ")"), isCur && h("button", { type: "button", class: "iconbtn rpwi", "aria-label": "Change the weights", disabled: running ? "" : null, onclick: () => { modal = { type: "wedit", ex: "__pt", name: "Weights" }; renderModal(); } }, raw(PICKI))), grid, bottom);
+    grid.addEventListener("scroll", () => { rpWsc[key] = grid.scrollLeft; }, { passive: true });
+    requestAnimationFrame(() => { if (rpWsc[key] != null) grid.scrollLeft = rpWsc[key]; else { const on = grid.querySelector("button.on"); if (on) grid.scrollLeft = on.offsetLeft - (grid.clientWidth - on.offsetWidth) / 2; } });
+    return h("div", { class: "rpqp" }, h("div", { class: "rpl rplr" }, h("span", {}, "Weight", h("b", { class: "rpwcur" }, (isCur ? d.cw : d.ws[idx]) != null ? (isCur ? d.cw : d.ws[idx]) + " " + UNIT : "")), isCur && h("button", { type: "button", class: "iconbtn rpwi", "aria-label": "Change the weights", disabled: running ? "" : null, onclick: () => { modal = { type: "wedit", ex: "__pt", name: "Weights" }; renderModal(); } }, raw(PICKI))), grid, bottom);
   };
   const panels = []; for (let idx = 0; idx <= last; idx++) panels.push(panel(idx));
   const track = h("div", { class: "rpqt" }, panels);
@@ -3083,12 +3176,12 @@ function rpQuadLeg(key, d, e, wt) { // wt = false: no weights (foam roller bridg
     goTo(i0);
   };
   const bind = T => { // the whole card swipes, not just the weights
-    T.addEventListener("touchstart", ev => { const t = ev.touches[0]; start(t.clientX, t.clientY); }, { passive: true });
+    T.addEventListener("touchstart", ev => { if (ev.target.closest && ev.target.closest(".rpwg")) return; const t = ev.touches[0]; start(t.clientX, t.clientY); }, { passive: true });
     T.addEventListener("touchmove", ev => { const t = ev.touches[0]; move(t.clientX, t.clientY); }, { passive: true });
     T.addEventListener("touchend", end, { passive: true });
     T.addEventListener("touchcancel", end, { passive: true });
     T.addEventListener("mousedown", ev => {
-      if (ev.button !== 0) return; start(ev.clientX, ev.clientY);
+      if (ev.button !== 0 || (ev.target.closest && ev.target.closest(".rpwg"))) return; start(ev.clientX, ev.clientY);
       const mv = e2 => move(e2.clientX, e2.clientY), up = () => { window.removeEventListener("mousemove", mv); window.removeEventListener("mouseup", up); end(); };
       window.addEventListener("mousemove", mv); window.addEventListener("mouseup", up);
     });
@@ -3113,7 +3206,7 @@ function rpExCard(stage, idx, k) {
   if (e.kind === "acc") { const d = dr[k] || (dr[k] = {}); done = (d.L || 0) >= 180 && (d.R || 0) >= 180; kids.push(rpAcc(dr, stage, idx, k, e)); }
   else if (e.kind === "prog") { const pre = dr[k] && rpPrev.get(dr[k]); const p = rpProg(dr, k, e); held = dr[k]; done = held.done.every(Boolean); if (e.timer && e.tfix) { if (pre != null) rpPrev.set(held, pre); const q = rpQuadLeg(key, held, e, false); swipe = q.bind; kids.push(p.info, q, p.ctrl); } else kids.push(p.info, e.timer && rpTimer(key, held, e), p.sets, p.ctrl); }
   else if (e.pw) { const d = rpEx(dr, k, sets), lp = rpVar(k, e) === "Single-leg leg press"; d.v = rpVar(k, e); held = d; done = d.done.every(Boolean); if (lp) { const q = rpQuadLeg(key, d, e); swipe = q.bind; kids.push(q); } else if (e.timer) { const q = rpQuadLeg(key, d, e, false); swipe = q.bind; kids.push(q); } else kids.push(rpCircles(d)); }
-  else { const d = rpEx(dr, k, sets); if (e.vars) d.v = rpVar(k, e); held = d; done = d.done.every(Boolean); kids.push(e.timer && rpTimer(key, held, e), rpCircles(d), e.w && rpWeight(d, k, d.v)); }
+  else { const d = rpEx(dr, k, sets); if (e.vars) d.v = rpVar(k, e); held = d; done = d.done.every(Boolean); const vi = rpSqV[key], old = vi != null && d.done[vi] ? { dur: (d.hs && d.hs[vi]) || rp().tdur || 30, undo: () => { d.done[vi] = false; delete rpSqV[key]; save(); render(); } } : null; kids.push(e.timer && rpTimer(key, held, e, old), rpCircles(d, null, { view: old ? vi : null, pickDone: i => { if (rpSqV[key] === i) delete rpSqV[key]; else rpSqV[key] = i; render(); } }), e.w && rpWeight(d, k, d.v)); }
   const legBtn = k === "quad" && rpVar(k, e) === "Single-leg leg press";
   const card = h("div", { class: "card ptc rpx" + (done ? " done" : "") + (swipe ? " swp" : "") },
     h("div", { class: "row exh" }, h("h2", {}, e.n, done && h("span", { class: "rpdone", role: "img", "aria-label": "Done for today" }, raw(RPCHK))), h("div", { class: "rphb" }, legBtn && h("button", { type: "button", class: "iconbtn rphowb", "aria-label": "Leg press hold times", onclick: () => { modal = { type: "leg" }; renderModal(); } }, raw(CLOCK)), rpTrashBtn(stage, idx, k, key), rpInfoBtn(k))),
@@ -3435,14 +3528,17 @@ function monthBudModal() {
   const cats = () => catsFor(M, mo).filter(c => !c.auto), draft = {}; cats().forEach(c => { draft[c.id] = budOf(c, mo); });
   const used = () => sumBy(cats(), c => draft[c.id] || 0), name = new Date(mo + "-01T00:00:00").toLocaleDateString("en-US", { month: "long" });
   const left = h("small", { class: "bspill" }, "Remaining"), otherV = h("span", { class: "bsv" }), otherR = h("input", { type: "range", class: "aprng", min: "0", max: "100", step: "5", "aria-label": "Other: what is left", tabindex: "-1" }); let otherEdit = false, rem0 = 0, bsmEl = null, okBtn = null, noteEl = null, blank = false, trim = false, poolStart = 0;
-  const listEl = h("div", { class: "bsrows" }), paints = [];
+  const listEl = h("div", { class: "bsrows" }), paints = []; let showAvg = false;
+  // Average a month of spending in each category, from the months before this one that have any spending (the month so far only if there is nothing earlier).
+  const avgOf = c => { const mos = {}; M.spends.forEach(x => { if (x.cat === c.id) { const k = x.date.slice(0, 7); mos[k] = (mos[k] || 0) + x.amt; } }); const all = Object.keys(mos), prev = all.filter(k => k < mo), use = prev.length ? prev : all.filter(k => k === mo); return use.length ? { v: sumBy(use, k => mos[k]) / use.length, n: use.length, prev: prev.length > 0 } : null; };
   const sync = () => { const raw0 = pool - used(), rest = Math.max(0, raw0), over = raw0 < 0 && !blank; bsmEl && bsmEl.classList.toggle("bsblank", blank); left.textContent = over ? "Over by" : "Remaining"; otherR.step = trim ? "1" : "5"; left.classList.toggle("bad", over); bsmEl && bsmEl.classList.toggle("bsover", over); if (okBtn) okBtn.disabled = over || blank; if (noteEl) noteEl.textContent = over ? "Lower your budgets by " + usd0(-raw0) + " to fit" : ""; otherV.textContent = usd0(over ? -raw0 : rest); const omx = Math.max(1, trim ? poolStart : pool); otherR.max = String(omx); otherR.value = String(rest); otherR.style.setProperty("--p", (omx > 0 ? 100 * Math.min(rest, omx) / omx : 0) + "%"); };
   const build = () => { paints.length = 0; listEl.replaceChildren(...cats().map(c => {
     const val = h("span", { class: "bsv" }), base = Math.ceil((draft[c.id] || 0) / 5) * 5, rng = h("input", { type: "range", class: "aprng", min: "0", step: "5", "aria-label": c.name + " budget" });
     const paint = () => { const mx = Math.max(Math.floor(pool / 5) * 5, base); rng.max = String(mx); rng.disabled = mx <= 0; draft[c.id] = Math.max(0, draft[c.id] || 0); rng.value = String(Math.round(draft[c.id] / 5) * 5); val.textContent = usd0(draft[c.id]); rng.style.setProperty("--p", (mx > 0 ? 100 * draft[c.id] / mx : 0) + "%"); };
     rng.addEventListener("input", () => { const others = used() - (draft[c.id] || 0), cur = draft[c.id] || 0, v = Math.max(0, Math.min(Number(rng.value), Math.max(Math.floor((pool - others) / 5) * 5, cur))); draft[c.id] = v; paint(); sync(); });
     paints.push(paint); paint();
-    return h("div", { class: "bsr" }, h("div", { class: "bsh" }, h("span", {}, c.name), val), rng); })); sync(); };
+    const av = avgOf(c);
+    return h("div", { class: "bsr" }, h("div", { class: "bsh" }, h("span", { class: "bsnm" }, c.name, h("em", { class: "bsavg" }, av ? "Average: " + usd0(Math.round(av.v)) : "Average: $0")), val), rng); })); sync(); };
   const pin = mInput("bsin", "", { "aria-label": "Everyday budget for " + name, value: String(Math.round(prevPool)) });
   // While you are typing in the box nothing else changes (it all greys out); the new budget is applied when you click away or press Enter. Empty = $0.
   pin.addEventListener("focus", () => { exitTrim(); blank = true; sync(); });
@@ -3461,8 +3557,8 @@ function monthBudModal() {
   build();
   bsmEl = h("div", { class: "bsm" },
     sheetHead(name),
-    h("p", { class: "bssub" }, "Everyday Expense Budgets"),
-    h("label", { class: "bshero" }, h("em", {}, "$"), pin),
+    h("div", { class: "bssubr" }, h("p", { class: "bssub" }, "Everyday Expense Budgets")),
+    h("div", { class: "bsherow" }, h("label", { class: "bshero" }, h("em", {}, "$"), pin), h("button", { type: "button", class: "bsavb", "aria-label": "Show what you spend on average in each category", "aria-pressed": "false", onclick: e => { showAvg = !showAvg; bsmEl.classList.toggle("bsavg-on", showAvg); e.currentTarget.setAttribute("aria-pressed", String(showAvg)); } }, raw('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>'))),
     listEl,
     h("div", { class: "bsr bso", onclick: enterTrim }, h("div", { class: "bsh" }, h("span", {}, "Other"), h("span", { class: "bsrm" }, left, otherV)), otherR),
     h("div", { class: "madd sm bsa" }, nn, h("button", { class: "btn", type: "button", "aria-label": "Add item", onclick: addItem }, "+")),
@@ -3516,7 +3612,7 @@ function moneyView() {
           h("span", { class: "mbar evbar" }, other > pool && pool > 0 ? [h("i", { style: "width:" + (100 * pool / other) + "%;background:var(--bl)" }), h("i", { style: "width:" + (100 - 100 * pool / other) + "%;background:var(--dn)" })] : h("i", { style: "width:" + Math.min(100, used) + "%;background:" + (used > 100 ? "var(--dn)" : tn) })),
           live && dl > 0 && h("div", { class: "evday" }, left > 0 ? usd0(Math.floor(left / dl)) + " a day for the " + (dl === 1 ? "last day" : "last " + dl + " days") : "No everyday money left this month")); })()),
       overBud > 0 && h("div", { class: "mpool over" }, "Budgets add up to " + usd0(budSum) + ", " + usd0(overBud) + " more than your " + usd0(pool) + " everyday budget"),
-      (() => { const last = M.spends.filter(x => x.at).sort((x, y) => y.at.localeCompare(x.at))[0]; if (!last) return null; const lc = M.cats.find(c => c.id === last.cat), d = new Date(last.at), ds = isNaN(d) ? last.date : d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); return h("div", { class: "mlast" }, "Last entry: " + usd0(last.amt) + " · " + (lc ? lc.name : "Other") + " · " + shortDate(ds)); })(),
+      (() => { const last = M.spends.filter(x => x.at).sort((x, y) => y.at.localeCompare(x.at))[0]; if (!last) return null; const lc = M.cats.find(c => c.id === last.cat), d = new Date(last.at), ds = isNaN(d) ? last.date : d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); return h("div", { class: "mlast" }, "Last entry: " + usd0(last.amt) + " · " + shortDate(ds) + " · " + (lc ? lc.name : "Other")); })(),
       catsFor(M, mm).map(c => {
         const es = monthSpends(c.id).sort((x, y) => y.date.localeCompare(x.date) || (y.at || "").localeCompare(x.at || ""));
         // The amount box opens a popup with quick amounts and a spot to type your own.
@@ -3525,7 +3621,7 @@ function moneyView() {
         const addSpend = () => { const a = mAmt[c.id] || 0; if (!a) return; delete mAmt[c.id]; mAmtOpen = null; M.spends.push({ id: uid(), at: new Date().toISOString(), date: mm === today().slice(0, 7) ? today() : mm + "-01", cat: c.id, amt: a, note: "" }); save(); render(); };
         const syncBox = () => { const a = mAmt[c.id] || 0; boxTxt.textContent = a ? "$" + a : "$"; inp.classList.toggle("has", !!a); };
         const setAmt = v => { v = Math.max(0, Math.round(v * 100) / 100); if (v > 0) mAmt[c.id] = v; else delete mAmt[c.id]; syncBox(); };
-        const inp = h("button", { type: "button", class: "a abox" + (amt ? " has" : "") + (ddOpen ? " open" : ""), "aria-expanded": String(ddOpen), "aria-label": c.name + " amount: tap to choose", onclick: e => { mBudOpen = null; openAmtPop(c, e.currentTarget); } }, boxTxt, raw('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'));
+        const inp = h("button", { type: "button", class: "a abox" + (amt ? " has" : "") + (ddOpen ? " open" : ""), "aria-expanded": String(ddOpen), "aria-label": c.name + " amount: tap to choose", onclick: e => { mBudOpen = null; openAmtBubble(c, e.currentTarget); } }, boxTxt, raw('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'));
         // Hold a category name to rename or delete the category.
         return h("div", { class: "mcat" + (c.auto ? " mauto" : ""), onpointerdown: ev => { if (!c.auto) catHold(ev, M, mm, c); } },
           h("form", { class: "mq", onsubmit: e => { e.preventDefault(); addSpend(); } },
@@ -3982,7 +4078,7 @@ function dailyView() {
     pctRow("PT this week", ptPct, "var(--gy)", "PT"),
     pctRow("Push-ups this week", puPct, "var(--gy)", "push-up"));
   // ----- Workouts (green) -----
-  const pid0 = recPlan(t), doneT = PLAN.filter(x => isChecked(x.id, t)), pid = isChecked(pid0, t) || !doneT.length ? pid0 : doneT[0].id, p = PLAN.find(x => x.id === pid), wOn = isChecked(pid, t), others = PLAN.filter(x => x.id !== pid && isChecked(x.id, t));
+  const pid0 = recPlan(t), doneT = PLAN.filter(x => isChecked(x.id, t)), cuOn = isChecked("custom", t), pid = isChecked(pid0, t) ? pid0 : doneT.length ? doneT[0].id : cuOn ? "custom" : pid0, p = pid === "custom" ? { id: "custom", name: "Custom", dogs: ["custom"], ex: [] } : PLAN.find(x => x.id === pid), wOn = isChecked(pid, t), others = [...PLAN, { id: "custom", name: "Custom" }].filter(x => x.id !== pid && isChecked(x.id, t));
   const restW = state.restW = state.restW || {}, restC = state.restC = state.restC || {}, REST_MAX = 7 - GOAL;
   const rk0 = new Date(t + "T00:00:00"); rk0.setDate(rk0.getDate() - wdm(rk0));
   const inWk = d => { const x = new Date(d + "T00:00:00"); return x >= rk0 && x < new Date(rk0.getFullYear(), rk0.getMonth(), rk0.getDate() + 7); };
@@ -4040,11 +4136,11 @@ function dailyView() {
   const rpFr = (k, x) => { const e = RP_EX[k]; if (!e || !x) return 0; if (e.kind === "acc") return (Math.min(180, x.L || 0) + Math.min(180, x.R || 0)) / 360; const n = k === "hop" ? 4 : e.kind === "prog" ? 3 : e.sets || 0; if (!n) return 0; const c = x.done ? x.done.filter(Boolean).length : x.sets || 0; return Math.min(1, c / n); };
   const rpKeys = (rDay ? rDay.ex : []).filter(k => k !== "s3"), dtag = "@" + t.replace(/-/g, "") + "s", dStale = k => { const x = (rr.draft || {})[k]; return !!(x && x._d && x._d !== real && x._ts && Date.now() - x._ts > 6 * 36e5); }, dKeys = Object.keys(rr.draft || {}).filter(k => k === rStage + "-" + rIdx + "" ? t === real && !dStale(k) : k.startsWith(rStage + "-" + rIdx + "@") && k.includes(dtag)); // an old unfinished session (the PT page clears it after 6 hours) must not show as progress today
   const srt = get => rpKeys.map(get).sort((a, b) => b - a), avgFr = get => srt(get)[0] || 0, avgFr2 = get => srt(get)[1] || 0; // the bar needs only the best exercise; the second one is a bonus bar
-  const rpNeed2 = rStage === 1 ? 2 : 1, sFr = rSess.filter(x => x.stage === rStage).map(x => avgFr(k => rpFr(k, x.ex[k]))).slice(0, rpNeed2);
-  if (sFr.length < rpNeed2) sFr.push(Math.max(0, ...dKeys.map(dk => avgFr(k => rpFr(k, rr.draft[dk][k])))));
-  const sFr2 = rSess.filter(x => x.stage === rStage).map(x => avgFr2(k => rpFr(k, x.ex[k]))).slice(0, rpNeed2);
-  if (sFr2.length < rpNeed2) sFr2.push(Math.max(0, ...dKeys.map(dk => avgFr2(k => rpFr(k, rr.draft[dk][k])))));
-  const rPct = Math.round(100 * sFr.reduce((a, v) => a + v, 0) / rpNeed2), rPct2 = Math.round(100 * sFr2.reduce((a, v) => a + v, 0) / rpNeed2);
+  // The bar covers the whole session: every exercise of the day plus the pain rating. 100% = all of them done and the pain rated; a finished session with only some of them shows that share. (The best session of the day counts.)
+  const frOf = (ex, pain) => (sumBy(rpKeys, k => rpFr(k, ex && ex[k])) + (pain != null ? 1 : 0)) / (rpKeys.length + 1);
+  // One entry per session today, in order: the ones you finished, then the one you are in the middle of (a draft that belongs to a finished session is not counted twice). The first fills the main bar, the second the ★ bar.
+  const sesFr = [...rSess.filter(x => x.stage === rStage).map(x => frOf(x.ex, x.pain)), ...dKeys.filter(dk => !(rr.draft[dk]._sid && rSess.some(x => x.id === rr.draft[dk]._sid))).map(dk => frOf(rr.draft[dk], rr.draft[dk]._pain))];
+  const rPct = Math.round(100 * (sesFr[0] || 0)), rPct2 = Math.round(100 * (sesFr[1] || 0));
   const goR = () => setTimeout(() => goTab("rehab", () => { ptPage = "pt"; rpView = null; rpDay = null; rpDate = t === today() ? null : t; rpSn = 0; selDate = t; }), 40);
   const mkR = (compact, inDone) => h("div", Object.assign({ class: "card dcard" + (compact ? " dcompact" : " dclick"), style: "--ac:var(--rd);--on:var(--rdk);--c:var(--rd);--ck:var(--rdk)" }, compact ? {} : inDone ? { onclick: ev => { if (ev.target.closest(".dgo")) goR(); } } : { role: "link", tabindex: "0", "aria-label": "Open Physical therapy", onclick: ev => { if (ev.target.closest("button")) return; goR(); }, onkeydown: ev => { if (ev.target !== ev.currentTarget) return; if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); goR(); } } }),
     !compact && h("span", { class: "dgo", "aria-hidden": "true" }, raw(GO2)),
@@ -4052,7 +4148,7 @@ function dailyView() {
       h("div", { class: "dbtns" }, calBtn("p"), h("button", { type: "button", class: "wchk" + (rOn ? " on" : rHas ? "" : " locked"), "aria-pressed": String(rOn), "aria-label": rOn ? "Physical therapy done: tap to undo" : rHas ? "Mark physical therapy done again" : "Not done yet: finish a session on the Physical therapy page", onclick: rCheck }, raw(CHECK)))),
     !compact && rDay && h("div", { class: "dex" }, h("span", {}, "Exercises"), h("em", {}, rDay.ex.length)),
     !compact && h("div", { class: "rpprog", role: "img", "aria-label": rPct + " percent complete" }, h("div", { class: "rpbar" }, h("b", { style: "width:" + rPct + "%" })), h("b", {}, rPct + "%")),
-    !compact && rpKeys.length > 1 && h("div", { class: "rpprog rpp2", role: "img", "aria-label": "Second exercise " + rPct2 + " percent" }, h("small", { class: "rpstar", "aria-hidden": "true" }, "★"), h("div", { class: "rpbar" }, h("b", { style: "width:" + rPct2 + "%" })), h("b", {}, rPct2 + "%")),
+    !compact && rpKeys.length > 1 && h("div", { class: "rpprog rpp2", role: "img", "aria-label": "Second session " + rPct2 + " percent" }, h("small", { class: "rpstar", "aria-hidden": "true" }, "★"), h("div", { class: "rpbar" }, h("b", { style: "width:" + rPct2 + "%" })), h("b", {}, rPct2 + "%")),
     !compact && !inDone && !rOn && h("button", { type: "button", class: "lnk drest", disabled: rSkipUsed ? "" : null, onclick: ev => { ev.stopPropagation(); if (rSkipUsed) return; rpSkipMap[t] = true; save(); render(); } }, rSkipUsed ? "Rest days already used this week" : (rSkipLeft === 1 ? "Take my last rest day this week" : "Take my rest day this week (" + rSkipLeft + " left)")));
   // ----- Push-ups (dull pink) -----
   const uOn = list("pushups").some(x => x.date === t);
@@ -4104,7 +4200,7 @@ function render() {
   document.body.classList.toggle("daily", tab === "daily");
   document.getElementById("app").replaceChildren(v);
   document.getElementById("nav").replaceChildren(...TABS.map(t =>
-    h("button", { "aria-current": t.id === tab ? "page" : null, onclick: () => { tab = t.id; wk = null; cview = false; cgoal = null; if (tab === "daily") selDate = viewDate = today(); render(); scrollTo(0, 0); } }, t.label)));
+    h("button", { "aria-current": t.id === tab ? "page" : null, onclick: () => { const was = tab; if (was === "workouts" && t.id !== "workouts") wkKeep = wk ? { wk, vd: viewDate } : null; tab = t.id; if (t.id === "workouts" && was !== "workouts" && wkKeep) { wk = wkKeep.wk; viewDate = selDate = wkKeep.vd; wkKeep = null; } else wk = null; cview = false; cgoal = null; if (tab === "daily") selDate = viewDate = today(); render(); scrollTo(0, 0); } }, t.label)));
   renderModal();
   scrollTo(0, y);
 }
