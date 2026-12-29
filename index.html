@@ -1097,7 +1097,7 @@ html body.poker:not(.cali):not(.pt):not(.money):not(.set):not(.daily){background
 .pkpg .abox{display:flex;align-items:center;justify-content:space-between;text-align:left}
 .pkpg .pkcol:nth-child(-n+2) .pkl2{color:#d9b44a;font-weight:400}
 .pkpg .abox,.pkrow label,.pkpg .gdb{border:1px solid #d9b44a!important}
-.pkpg .pkrow label:focus-within{box-shadow:0 0 0 1px #d9b44a}
+.pkpg .pkrow label:focus-within{box-shadow:none;background:#1a1914}
 .pkpg .pkmid{margin:6px 0 8px!important;min-height:0!important}.pkpg .pkprev{font-size:20px;line-height:1.2}
 .pkact{display:flex;align-items:center;gap:12px;margin-top:12px}.pkact .btn{flex:1;margin:0}.pkact .pkprev{flex:none;width:96px;text-align:center;font-size:24px;font-weight:800;line-height:1}
 .pkpg .pkcol:nth-child(-n+2) .pkl2{color:#9c9686}
@@ -1110,6 +1110,11 @@ html body.poker:not(.cali):not(.pt):not(.money):not(.set):not(.daily){background
 .pkdel{min-width:22px!important;width:22px;height:22px!important}.pkdel svg{width:13px;height:13px}
 .pkpg .pkact{display:grid;grid-template-columns:1fr 1fr 82px;gap:8px;align-items:center}.pkpg .pkact .btn{grid-column:1/3}
 .pkpg .pkact .gdb{width:100%;min-width:0;text-align:center;font-size:14px;font-weight:400;padding:0}
+.pkpg .pkrow em,.pkpg .pkbs em{font-size:20px;line-height:1;font-weight:800;font-family:inherit;font-style:normal;color:#d9b44a;width:auto}
+.pkrow .pkprev{font-weight:600;padding:0 4px;overflow:hidden}
+.pksg{font-size:.7em;margin-right:1px;position:relative;top:-.02em}
+.pkpg button.pkd8{background:none;border:0;padding:4px 0;font:inherit;font-size:13px;color:#d9b44a;text-align:left;-webkit-tap-highlight-color:transparent}.pkpg button.pkd8:active{transform:scale(1.06)}
+.pkpg .pkrow em,.pkpg .pkbs em{font-size:18px!important;font-weight:500!important;font-family:-apple-system,system-ui,"Segoe UI",sans-serif!important;line-height:1;font-style:normal;display:inline-block;width:12px;text-align:center;letter-spacing:0;flex:none}
 </style>
 </head>
 <body>
@@ -1312,7 +1317,7 @@ function pokerView() {
   const out = mInput("pkin", "", { "aria-label": "Cash out", value: pkOut });
   const buy = () => mAmt.pkbuy || 0, prev = h("div", { class: "pkprev" }, "\u00a0");
   const ready = () => buy() > 0;
-  const upd = () => { if (!ready()) { prev.textContent = "\u00a0"; prev.className = "pkprev"; return; } const v = Math.round((numOf(out.value) - buy()) * 100) / 100; prev.textContent = sg(v); prev.className = "pkprev " + tone(v); };
+  const upd = () => { if (!ready()) { prev.textContent = "\u00a0"; prev.className = "pkprev"; return; } const v = Math.round((numOf(out.value) - buy()) * 100) / 100; const t = sg(v); prev.replaceChildren(...(/^[+−]/.test(t) ? [h("span", { class: "pksg" }, t[0]), t.slice(1)] : [t])); prev.className = "pkprev " + tone(v); const n = t.length; prev.style.fontSize = n > 8 ? "12px" : n > 6 ? "14px" : "16px"; };
   out.addEventListener("input", () => { pkOut = out.value; upd(); }); upd();
   const buyBox = h("button", { type: "button", class: "a abox" + (buy() ? " has" : ""), "aria-label": "Buy in: tap to choose", onclick: e => openAmtBubble(PK_BUY, e.currentTarget) }, h("span", { class: "pkbs" }, h("em", {}, "$"), h("span", { class: "pkn" }, buy() ? String(buy()) : "")), raw('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'));
   const add = () => { if (!ready()) { buyBox.click(); return; } L.push({ id: uid(), date: pkDate || today(), at: new Date().toISOString(), inn: buy(), out: numOf(out.value) }); pkDate = today(); delete mAmt.pkbuy; pkOut = ""; save(); render(); };
@@ -1334,7 +1339,7 @@ function pokerView() {
       h("div", { class: "pkact" }, h("button", { type: "button", class: "btn", onclick: add }, "Add"), h("button", { type: "button", class: "gdb", "aria-label": "Date: tap to change", onclick: () => { modal = { type: "mdate", poker: 1 }; renderModal(); } }, shortDate(pkDate)))),
     chart && h("div", { class: "card pkchart" }, chart),
     desc.length ? h("div", { class: "card pklist" }, desc.map(x => h("div", { class: "pkit" },
-      h("span", { class: "pkd8" }, shortDate(x.date)), h("span", { class: "pkio" }, usd0(x.inn) + " → " + usd0(x.out)), h("b", { class: tone(net(x)) }, sg(net(x))),
+      h("button", { type: "button", class: "pkd8", "aria-label": "Date " + shortDate(x.date) + ": tap to change", onclick: () => { modal = { type: "mdate", poker: 1, id: x.id }; renderModal(); } }, shortDate(x.date)), h("span", { class: "pkio" }, usd0(x.inn) + " → " + usd0(x.out)), h("b", { class: tone(net(x)) }, sg(net(x))),
       h("button", { type: "button", class: "iconbtn pkdel", "aria-label": "Delete session", onclick: () => { state.data.poker = list("poker").filter(z => z.id !== x.id); save(); render(); } }, raw(TRASH))))) : null);
 }
 function backupView() {
@@ -4092,7 +4097,7 @@ function moneyLimitModal() {
 // Change the date of one spending entry (opened by double-tapping the entry).
 // Tap the blue date next to an amount: a small plain month calendar (no extra marks) to move that entry to another day.
 function moneyDateModal() {
-  const M = money(), x = modal.poker ? { date: pkDate || today() } : M.spends.find(y => y.id === modal.id);
+  const M = money(), x = modal.poker ? (modal.id ? list("poker").find(y => y.id === modal.id) : { date: pkDate || today() }) : M.spends.find(y => y.id === modal.id);
   if (!x) return h("div", {}, closeBtn());
   const m = modal;
   if (m.y == null) { m.y = Number(x.date.slice(0, 4)); m.mo = Number(x.date.slice(5, 7)) - 1; }
@@ -4103,7 +4108,7 @@ function moneyDateModal() {
   for (let d = 1; d <= count; d++) {
     const ds = m.y + "-" + pad(m.mo + 1) + "-" + pad(d);
     cells.push(h("button", { type: "button", class: "day" + (ds === t ? " today" : "") + (ds === x.date ? " sel" : ""), "aria-label": longDate(ds),
-      onclick: () => { if (m.poker) { pkDate = ds; modal = null; render(); return; } x.date = ds; if (ds.slice(0, 7) !== mm) mm = ds.slice(0, 7); modal = null; save(); render(); } }, h("span", { class: "dn" }, String(d))));
+      onclick: () => { if (m.poker) { if (m.id) { x.date = ds; save(); } else pkDate = ds; modal = null; render(); return; } x.date = ds; if (ds.slice(0, 7) !== mm) mm = ds.slice(0, 7); modal = null; save(); render(); } }, h("span", { class: "dn" }, String(d))));
   }
   return h("div", {},
     sheetHead(m.poker ? "Date" : usd0(x.amt)),
