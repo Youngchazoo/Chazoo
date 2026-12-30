@@ -1067,7 +1067,7 @@ body .rpqp .rptm.rpfix .rpgo svg{width:20px;height:20px}
 body .rpqp .rptm.rpfix .rpgo:not(.on){background:var(--rd);color:var(--rdk);border:0}
 body .rpqp .rpwg.run button:disabled:not(.on){opacity:.5}
 .bsherow{display:flex;align-items:stretch;gap:8px;margin:6px 0 8px}.bsherow .bshero{flex:1;min-width:0;margin:0}.bsherow .bsavb{width:48px;height:auto;border-radius:12px}
-.rpvx{flex-wrap:nowrap;gap:4px}.rpvx button{font-size:11.5px;padding:5px 7px;white-space:nowrap;letter-spacing:-.1px}
+.rpvx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.rpvx button{font-size:12px;line-height:1.15;padding:6px 4px;min-height:40px;white-space:normal;text-align:center;border-radius:14px;overflow-wrap:anywhere;letter-spacing:0}
 .hhead .setg{margin:6px -8px 0 0}
 .mdogb{background:none;border:0;padding:0;margin:0;max-width:58%;display:block;-webkit-tap-highlight-color:transparent;transition:none}.mdogb:active{transform:scale(1.06)}.mdogb .mdog{max-width:100%}
 html body.poker:not(.cali):not(.pt):not(.money):not(.set):not(.daily){background:#2a2927}
@@ -1115,6 +1115,9 @@ html body.poker:not(.cali):not(.pt):not(.money):not(.set):not(.daily){background
 .pksg{font-size:.7em;margin-right:1px;position:relative;top:-.02em}
 .pkpg button.pkd8{background:none;border:0;padding:4px 0;font:inherit;font-size:13px;color:#d9b44a;text-align:left;-webkit-tap-highlight-color:transparent}.pkpg button.pkd8:active{transform:scale(1.06)}
 .pkpg .pkrow em,.pkpg .pkbs em{font-size:18px!important;font-weight:500!important;font-family:-apple-system,system-ui,"Segoe UI",sans-serif!important;line-height:1;font-style:normal;display:inline-block;width:12px;text-align:center;letter-spacing:0;flex:none}
+/* No text selection or long-press menus anywhere except inside typing boxes. */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 </head>
 <body>
@@ -2316,18 +2319,18 @@ const exDay = (e, date) => { const v = list("cali").filter(x => x.ex === e.id &&
 // A goal is finished for a day when every exercise showing that day has a result (checked, or redo). Only then does the calendar get its purple dot.
 // Two of three is enough (a check or a redo each counts); one alone is not. A goal with fewer than two exercises showing needs all of them.
 const goalDone = (g, date) => { const ex = g.ex.filter(e => !exHidden(e, date)); const n = ex.filter(e => { const d = exDay(e, date); return d.ok || d.misses > 0; }).length; return ex.length > 0 && n >= Math.min(2, ex.length); };
-// The goal for a day is the one after the most recently finished goal from an earlier day. Skip a day and it stays the same.
+// The goal recommended for a day is the one that has gone the longest without being finished (one never finished counts as longest). Do them in order and it just rotates; do a different one and the skipped one is next.
 function caliAssigned(date) {
-  const done = [];
-  CALI.forEach((g, i) => {
-    const mine = list("cali").filter(x => x.g === g.id && x.date < date);
-    [...new Set(mine.map(x => x.date))].forEach(d => {
-      if (goalDone(g, d)) done.push({ i, d, at: mine.filter(x => x.date === d).map(x => x.at || "").sort().pop() });
-    });
-  });
-  done.sort((a, b) => a.d.localeCompare(b.d) || a.at.localeCompare(b.at));
-  const last = done[done.length - 1];
-  return last ? (last.i + 1) % CALI.length : 0;
+  const last = CALI.map(g => { const ds = [...new Set(list("cali").filter(x => x.g === g.id && x.date < date).map(x => x.date))].filter(d => goalDone(g, d)).sort(); return ds.length ? ds[ds.length - 1] : ""; });
+  let best = 0; last.forEach((d, i) => { if (d < last[best]) best = i; });
+  return best;
+}
+// The goal the Daily page shows for a day: whichever goal was actually finished that day (even if it was not the recommended one), otherwise the recommended one.
+function caliShown(date) {
+  const dn = CALI.filter(g => goalDone(g, date));
+  if (!dn.length) return CALI[caliAssigned(date)];
+  const at = g => list("cali").filter(x => x.g === g.id && x.date === date).map(x => x.at || "").sort().pop() || "";
+  return dn.sort((a, b) => at(a).localeCompare(at(b))).pop();
 }
 const caliToday = () => CALI.find(g => g.id === cgoal) || CALI[caliAssigned(cd())];
 const caliPush = (g, e, r) => { state.data.cali = [...list("cali"), { id: uid(), at: new Date().toISOString(), date: cd(), g: g.id, ex: e.id, r }]; save(); render(); };
@@ -2638,7 +2641,7 @@ function ptImpactCard(imp) {
     const w = Math.min(1, Math.abs(r.diff) / 3) * 50, col = r.diff >= 0.5 ? "var(--rd)" : r.diff <= -0.5 ? "var(--ac)" : "var(--mu)";
     return h("div", { class: "ibar" }, h("i", { class: "mid" }), h("b", { style: "background:" + col + ";" + (r.diff >= 0 ? "left:50%;" : "right:50%;") + "width:" + w + "%" }));
   };
-  const pick = r => h("button", { class: "imp" + (r.A.k === "pt" ? " imppt" : "") + (r.A.lvl ? " impsub" : ""), "aria-label": r.A.label + " details", onclick: () => { modal = { type: "ptact", k: r.A.k }; render(); } },
+  const pick = r => h("button", { class: "imp" + (r.A.k === "pt" ? " imppt" : "") + (r.A.lvl ? " impsub" : ""), "aria-label": r.A.label + " details", onclick: () => { modal = { type: "ptact", k: r.A.k, lvl: r.A.lvl || null }; render(); } },
     h("div", { class: "ih" }, h("b", {}, r.A.lvl ? (TLV.find(t => t[0] === r.A.lvl) || [0, r.A.label])[1] : r.A.label), h("span", {}, r.A.k === "none" ? r.times + (r.times === 1 ? " day" : " days") : r.times + (r.times === 1 ? " session" : " sessions")), h("em", { class: r.ok ? (r.diff >= 0.5 ? "up" : r.diff <= -0.5 ? "dn" : "") : "na" }, r.ok ? sgn(r.diff) : "")),
     bar(r),
     r.ok && h("div", { class: "isub" }, h("span", {}, "After: " + f1(r.aw)), h("span", {}, "Without: " + f1(r.awo))));
@@ -2672,8 +2675,8 @@ function ptPtCard(rat, imp) {
     raw('<svg class="chart pt wk" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Weekly average rating">' + bars + "</svg>"));
 }
 function ptActModal(m) {
-  const A = actOf(m.k), rat = ptSeries(), imp = ptImpact(rat).rows.find(r => r.A.k === m.k);
-  const rows = list("ptacts").filter(a => m.k in a.acts).sort((a, b) => b.date.localeCompare(a.date)).map(a => {
+  const A0 = actOf(m.k), lv = m.lvl && TLV.find(t => t[0] === m.lvl), A = lv ? { ...A0, label: lv[1] + " training" } : A0, rat = ptSeries(), imp = ptImpact(rat).rows.find(r => r.A.k === m.k && (r.A.lvl || null) === (m.lvl || null));
+  const rows = list("ptacts").filter(a => m.lvl ? a.acts[m.k] === m.lvl : m.k in a.acts).sort((a, b) => b.date.localeCompare(a.date)).map(a => {
     const v = rat[ptNext(a.date)], prev = rat[a.date];
     return { d: a.date, v, ch: v != null && prev != null ? v - prev : null };
   });
@@ -4196,7 +4199,7 @@ function dailyView() {
     !compact && others.length > 0 && h("div", { class: "dnote" }, "Also done today: " + others.map(x => x.name).join(", ")),
     !compact && !inDone && !wOn && restBtn(restW, "Calisthenics"));
   // ----- Calisthenics (purple) -----
-  const g = CALI[caliAssigned(t)], cex = g.ex.filter(e => !exHidden(e, t)), cOn = goalDone(g, t);
+  const g = caliShown(t), cex = g.ex.filter(e => !exHidden(e, t)), cOn = goalDone(g, t);
   const mkC = (compact, inDone) => h("div", { class: "card dcard" + (compact ? " dcompact" : ""), style: "--ac:var(--cy);--on:var(--cyk);--c:var(--cy);--ck:var(--cyk)" },
     !compact && goBtn("cali", () => { cgoal = g.id; selDate = t; }),
     h("div", { class: "dch" }, h("div", {}, h("small", {}, "Calisthenics" + (compact && cRest ? " · rest day" : "")), h("div", { class: "dimgs" }, calFit(g.id, compact))),
