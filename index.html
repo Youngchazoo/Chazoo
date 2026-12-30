@@ -1118,6 +1118,9 @@ html body.poker:not(.cali):not(.pt):not(.money):not(.set):not(.daily){background
 /* No text selection or long-press menus anywhere except inside typing boxes. */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.rppain.need>span{color:var(--mu);font-weight:inherit}.rppain.need .pain{border-radius:12px;padding:3px 4px;margin:0 -4px;animation:rpneed2 1.2s ease,dshake .45s}
+@keyframes rpneed2{0%{background:transparent}15%,70%{background:color-mix(in srgb,var(--rd) 14%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--rd) 35%,transparent)}100%{background:transparent;box-shadow:none}}
+.dclick:active:has(.dbtns:active,.drest:active){transform:none}
 </style>
 </head>
 <body>
@@ -2833,7 +2836,7 @@ function ptView() {
   const d = selDate, pages = [["prov", "Tendon provocation"], ["pt", "Physical therapy"]];
   const sw = h("div", { class: "seg ptpages", role: "group", "aria-label": "Page" }, pages.map(([k, l]) => h("button", { type: "button", class: k === ptPage ? "on" : "", "aria-pressed": String(k === ptPage), onclick: () => { ptPage = k; render(); } }, l)));
   const mir = "--bg:var(--pg)";
-  const top = [h("div", { class: "hhead" }, h("h1", {}, "Tendinitis")), h("p", { class: "m hdate" }, (ptPage === "pt" ? (rpDate || d) : d) === today() ? "Today" : longDate(ptPage === "pt" ? (rpDate || d) : d))];
+  const top = [h("div", { class: "hhead" }, h("h1", {}, "Tendinitis")), h("p", { class: "m hdate" }, (ptPage === "pt" ? (rpDate || rpLiveD()) : d) === today() ? "Today" : longDate(ptPage === "pt" ? (rpDate || rpLiveD()) : d))];
   if (ptPage === "pt") { const want = d === today() && !rpHist ? null : d; if (rpDate !== want) { rpDate = want; rpSn = 0; rpDay = null; rpHist = false; } return h("section", { style: mir }, ...top, sw, ...rpMain(), secDiv(), h("div", { style: "--ac:var(--rd);--on:var(--rdk)" }, calendarView(ptTap, "pt"))); }
   const rat = ptSeries(), imp = ptImpact(rat);
   return h("section", { style: mir }, ...top, sw,
@@ -2993,9 +2996,31 @@ function rpPrefill(s) {
   return d;
 }
 const rpHas = dr => dr._pain != null || Object.keys(dr).some(k => { if (k[0] === "_") return false; const x = dr[k]; return x && ((x.done && x.done.some(Boolean)) || x.L || x.R || x.half || x.w != null || x.cw != null || (x.ws && x.ws.some(v => v != null))); });
+// A session you started before midnight and are still in the middle of belongs to the day you started it, so the date shown (and where the data is saved) stays on that day until you finish it. Anything else is today.
+// A session left unfinished (no Finish) is never thrown away: once its day is over it moves to that day, where you can open it later, add the rest and tap Finish. Nothing counts as a PT session until then.
+function rpArchive(r, key) {
+  const x = r.draft[key]; if (!x) return;
+  if (x._sid || !x._d || !rpHas(x)) { delete r.draft[key]; return; }
+  const n = Math.min(1, list("rpsess").filter(s => s.date === x._d).length), nk = key + "@" + x._d.replace(/-/g, "") + "s" + n;
+  if (!r.draft[nk]) { delete x._ts; r.draft[nk] = x; }
+  delete r.draft[key];
+}
+function rpArchiveOld() {
+  const r = rp(); let ch = false;
+  Object.keys(r.draft || {}).forEach(k => { const x = r.draft[k]; if (k.includes("@") || !x || !x._d || x._d === today()) return; if (x._sid || (x._ts && Date.now() - x._ts > 6 * 36e5)) { rpArchive(r, k); ch = true; } });
+  if (ch) save();
+}
+// The day of a saved-for-later session: the exercise day its draft belongs to.
+const rpDraftDay = stage => { const tag = "@" + rpDate.replace(/-/g, "") + "s" + rpSn; for (const k of Object.keys(rp().draft || {})) { const m = k.match(/^(\d+)-(\d+)(@.*)$/); if (m && +m[1] === stage && m[3] === tag) return +m[2]; } return 0; };
+function rpLiveD() {
+  const r = rp(), t = today(); let best = t;
+  Object.values(r.draft || {}).forEach(d => { if (d && d._d && d._d < best && !d._sid && rpHas(d) && !(d._ts && Date.now() - d._ts > 6 * 36e5)) best = d._d; });
+  return best;
+}
 function rpDraft(stage, idx) {
   const r = rp(), key = stage + "-" + idx + rpDSuf();
-  if (!rpDate && r.draft[key] && r.draft[key]._d && r.draft[key]._d !== today() && r.draft[key]._ts && Date.now() - r.draft[key]._ts > 6 * 36e5) delete r.draft[key]; // an old unfinished session is dropped after 6 hours (one that crosses midnight is kept)
+  if (!rpDate && r.draft[key] && r.draft[key]._d && r.draft[key]._d !== today() && r.draft[key]._ts && Date.now() - r.draft[key]._ts > 6 * 36e5) rpArchive(r, key); // an old unfinished session moves to the day it was started after 6 hours (one that crosses midnight is kept)
+  if (!rpDate && r.draft[key] && r.draft[key]._sid && r.draft[key]._d && r.draft[key]._d !== today()) delete r.draft[key]; // finished on an earlier day: the new day starts fresh
   if (!r.draft[key] && rpDate) { delete rpSnap[key + "|" + rpDate]; const s = rpDaySess()[rpSn]; r.draft[key] = s && s.stage === stage && s.day === RP_DAYS[stage][idx].n ? rpPrefill(s) : {}; }
   const dr = r.draft[key] || (r.draft[key] = {});
   if (!rpDate) { if (!rpHas(dr)) { dr._d = today(); delete dr._ts; } else if (!dr._ts) dr._ts = Date.now(); }
@@ -3121,7 +3146,8 @@ function rpUnmark(date) { // no finished session left on that day, so PT is not 
   const r = ptActs(date); if (!r || !("pt" in r.acts)) return;
   delete r.acts.pt; if (!Object.keys(r.acts).length) state.data.ptacts = list("ptacts").filter(x => x !== r);
 }
-function rpHeal() { // a PT mark from the last few days with no finished session behind it (left over from an older version, or a session moved to another day) is removed
+function rpHeal() {
+  rpArchiveOld(); // a PT mark from the last few days with no finished session behind it (left over from an older version, or a session moved to another day) is removed
   const d = new Date(today() + "T00:00:00"); let changed = false;
   for (let i = 0; i < 4; i++) { const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), r = ptActs(k); if (r && "pt" in r.acts && !list("rpsess").some(x => x.date === k)) { rpUnmark(k); changed = true; } d.setDate(d.getDate() - 1); }
   if (changed) save();
@@ -3445,20 +3471,20 @@ function rpMins(day) {
   return Math.max(5, Math.round(t / 60 / 5) * 5);
 }
 function rpToday() {
-  { const vd0 = rpDate || today(), all0 = list("rpsess"), day0 = all0.filter(x => x.date === vd0); // never more than 2 sessions a day: older extras from earlier versions are dropped, keeping the first two finished ones
+  { const vd0 = rpDate || rpLiveD(), all0 = list("rpsess"), day0 = all0.filter(x => x.date === vd0); // never more than 2 sessions a day: older extras from earlier versions are dropped, keeping the first two finished ones
     if (day0.length > 2) { const keep = new Set([...day0.filter(rpSessValid), ...day0.filter(x => !rpSessValid(x))].slice(0, 2).map(x => x.id)); state.data.rpsess = all0.filter(x => x.date !== vd0 || keep.has(x.id)); rpPurge(vd0); save(); } }
-  const r = rp(), vd = rpDate || today(), dss = rpDaySess(), forced = rpDate && rpSn < 2 && dss[rpSn] ? dss[rpSn] : null, out = [];
+  const r = rp(), vd = rpDate || rpLiveD(), dss = rpDaySess(), forced = rpDate && rpSn < 2 && dss[rpSn] ? dss[rpSn] : null, out = [];
   const stage = forced ? forced.stage : rpView || (r.complete ? 3 : r.stage);
   if (stage === 3) return rpDoneView(out);
   if (r.notice) out.push(h("button", { type: "button", class: "card rpnote", onclick: () => { delete r.notice; save(); render(); } }, h("b", {}, r.notice.to === "done" ? "Rehab complete" : "Moved up to Stage " + r.notice.to), h("span", {}, "You reached every goal for Stage " + r.notice.from + ". Tap to dismiss.")));
   const est = h("div", { class: "rpest" }), dnRow = h("div", { class: "rpdn" });
   const dnav = h("div", { class: "ptnav rpdn2" }, h("button", { class: "lnk", "aria-label": "Previous day", onclick: () => { selDate = ptPrev(vd); render(); } }, "‹"), h("b", { class: "m hdate rpdl" }, vd === today() ? "Today" : longDate(vd)),
-    h("button", { class: "lnk", "aria-label": "Next day", disabled: vd >= today(), onclick: () => { selDate = ptNext(vd); render(); } }, "›"));
+    h("button", { class: "lnk", "aria-label": "Next day", disabled: vd >= today() || !rpDate, onclick: () => { selDate = ptNext(vd); render(); } }, "›"));
   const hdr = h("div", { class: "card ptc rphd" }, dnav, h("small", {}, "Stage " + stage), h("h2", {}, RP_STAGE[stage].t),
     stage === 1 && dnRow, est, stage !== 1 && h("p", { class: "rpsub" }, RP_STAGE[stage].sub));
   if (stage !== r.stage && !rpDate) out.push(h("div", { class: "card rpview" }, h("span", {}, h("b", {}, "Viewing Stage " + stage), h("small", {}, "You're on Stage " + r.stage)), h("button", { type: "button", class: "btn", onclick: () => askConfirm("Make Stage " + stage + " your current stage?", "Yes", () => { r.stage = stage; rpView = null; rpDay = null; r.wk = 1; save(); render(); }, null, "Cancel", "Change your stage?") }, "Switch to Stage " + stage)));
   out.push(hdr);
-  const days = RP_DAYS[stage], cur = forced ? Math.max(0, days.findIndex(d => d.n === forced.day)) : Math.min(days.length - 1, rpDay != null ? rpDay : rpDate ? 0 : (r.nxt && r.nxt[stage]) || 0), day = days[cur];
+  const days = RP_DAYS[stage], cur = forced ? Math.max(0, days.findIndex(d => d.n === forced.day)) : Math.min(days.length - 1, rpDay != null ? rpDay : rpDate ? rpDraftDay(stage) : (r.nxt && r.nxt[stage]) || 0), day = days[cur];
   est.append(raw(CLOCK), "About " + rpMins(day) + " min" + (stage === 1 ? " per session" : "") + ", rests included");
   if (days.length > 1) {
     out.push(h("div", { class: "rpdays", role: "group", "aria-label": "Day" }, days.map((d, i) => h("button", { type: "button", class: "rpdy" + (i === cur ? " on" : "") + (r.nxt && (r.nxt[stage] || 0) === i && stage === r.stage ? " nxt" : ""), "aria-pressed": String(i === cur), onclick: () => { rpDay = i; if (forced) rpSn = dss.length; render(); } }, h("small", {}, "Day"), h("b", {}, String(i + 1))))));
@@ -4239,7 +4265,7 @@ function dailyView() {
   const rHas = rSess.length > 0, rOn = (rHas && !rpOffMap[t]) || rSkipped, rNeed = rStage === 1 ? 2 : 1;
   const rCheck = ev => { ev.stopPropagation(); if (rSkipped) delete rpSkipMap[t]; else if (rHas) { if (rpOffMap[t]) delete rpOffMap[t]; else rpOffMap[t] = true; } else { const b = ev.currentTarget; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); const pg = b.closest(".dcard").querySelector(".rpprog"); if (pg) { pg.classList.remove("need"); void pg.offsetWidth; pg.classList.add("need"); } return; } save(); render(); };
   const rpFr = (k, x) => { const e = RP_EX[k]; if (!e || !x) return 0; if (e.kind === "acc") return (Math.min(180, x.L || 0) + Math.min(180, x.R || 0)) / 360; const n = rpN(k, e, x); if (!n) return 0; const c = x.done ? x.done.filter(Boolean).length : x.sets || 0; return Math.min(1, c / n); };
-  const rpKeys = (rDay ? rDay.ex : []).filter(k => k !== "s3"), dtag = "@" + t.replace(/-/g, "") + "s", dStale = k => { const x = (rr.draft || {})[k]; return !!(x && x._d && x._d !== real && x._ts && Date.now() - x._ts > 6 * 36e5); }, dKeys = Object.keys(rr.draft || {}).filter(k => k === rStage + "-" + rIdx + "" ? t === real && !dStale(k) : k.startsWith(rStage + "-" + rIdx + "@") && k.includes(dtag)); // an old unfinished session (the PT page clears it after 6 hours) must not show as progress today
+  const rpKeys = (rDay ? rDay.ex : []).filter(k => k !== "s3"), dtag = "@" + t.replace(/-/g, "") + "s", dStale = k => { const x = (rr.draft || {})[k]; return !!(x && x._d && x._d !== real && x._ts && Date.now() - x._ts > 6 * 36e5); }, dKeys = Object.keys(rr.draft || {}).filter(k => k === rStage + "-" + rIdx + "" ? (rr.draft[k]._d || real) === t && !dStale(k) : k.startsWith(rStage + "-" + rIdx + "@") && k.includes(dtag)); // an old unfinished session (the PT page clears it after 6 hours) must not show as progress today
   const srt = get => rpKeys.map(get).sort((a, b) => b - a), avgFr = get => srt(get)[0] || 0, avgFr2 = get => srt(get)[1] || 0; // the bar needs only the best exercise; the second one is a bonus bar
   // The bar covers the whole session: every exercise of the day plus the pain rating. 100% = all of them done and the pain rated; a finished session with only some of them shows that share. (The best session of the day counts.)
   const frOf = (ex, pain) => (sumBy(rpKeys, k => rpFr(k, ex && ex[k])) + (pain != null ? 1 : 0)) / (rpKeys.length + 1);
@@ -4247,7 +4273,7 @@ function dailyView() {
   const sesFr = [...rSess.filter(x => x.stage === rStage).map(x => frOf(x.ex, x.pain)), ...dKeys.filter(dk => !(rr.draft[dk]._sid && rSess.some(x => x.id === rr.draft[dk]._sid))).map(dk => frOf(rr.draft[dk], rr.draft[dk]._pain))];
   const rPct = Math.round(100 * (sesFr[0] || 0)), rPct2 = Math.round(100 * (sesFr[1] || 0));
   const goR = () => setTimeout(() => goTab("rehab", () => { ptPage = "pt"; rpView = null; rpDay = null; rpDate = t === today() ? null : t; rpSn = 0; selDate = t; }), 40);
-  const mkR = (compact, inDone) => h("div", Object.assign({ class: "card dcard" + (compact ? " dcompact" : " dclick"), style: "--ac:var(--rd);--on:var(--rdk);--c:var(--rd);--ck:var(--rdk)" }, compact ? {} : inDone ? { onclick: ev => { if (ev.target.closest(".dgo")) goR(); } } : { role: "link", tabindex: "0", "aria-label": "Open Physical therapy", onclick: ev => { if (ev.target.closest("button")) return; goR(); }, onkeydown: ev => { if (ev.target !== ev.currentTarget) return; if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); goR(); } } }),
+  const mkR = (compact, inDone) => h("div", Object.assign({ class: "card dcard" + (compact ? " dcompact" : " dclick"), style: "--ac:var(--rd);--on:var(--rdk);--c:var(--rd);--ck:var(--rdk)" }, compact ? {} : inDone ? { onclick: ev => { if (ev.target.closest(".dgo")) goR(); } } : { role: "link", tabindex: "0", "aria-label": "Open Physical therapy", onclick: ev => { if (ev.target.closest("button,.dbtns")) return; const nb = ev.currentTarget.querySelector(".drest"); if (nb) { const q = nb.getBoundingClientRect(); if (ev.clientX >= q.left && ev.clientX <= q.right && ev.clientY >= q.top && ev.clientY <= q.bottom) return; } goR(); }, onkeydown: ev => { if (ev.target !== ev.currentTarget) return; if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); goR(); } } }),
     !compact && h("span", { class: "dgo", "aria-hidden": "true" }, raw(GO2)),
     h("div", { class: "dch", style: compact ? null : "margin-bottom:12px" }, h("div", {}, h("small", { style: compact ? "min-width:0" : null }, "Physical therapy" + (compact && rSkipped ? " · rest day" : "")), h("div", { class: "dimgs", style: "min-height:0" }, h("img", { class: "dleg", alt: "", src: LEG_IMG, style: "height:" + Math.round((compact ? 42 : 62) * DOG_SCALE * (compact ? 1.3 : 1.15)) + "px" }))),
       h("div", { class: "dbtns" }, calBtn("p"), h("button", { type: "button", class: "wchk" + (rOn ? " on" : rHas ? "" : " locked"), "aria-pressed": String(rOn), "aria-label": rOn ? "Physical therapy done: tap to undo" : rHas ? "Mark physical therapy done again" : "Not done yet: finish a session on the Physical therapy page", onclick: rCheck }, raw(CHECK)))),
