@@ -2836,6 +2836,7 @@ function ptView() {
   const d = selDate, pages = [["prov", "Tendon provocation"], ["pt", "Physical therapy"]];
   const sw = h("div", { class: "seg ptpages", role: "group", "aria-label": "Page" }, pages.map(([k, l]) => h("button", { type: "button", class: k === ptPage ? "on" : "", "aria-pressed": String(k === ptPage), onclick: () => { ptPage = k; render(); } }, l)));
   const mir = "--bg:var(--pg)";
+  if (ptPage === "pt") { const want0 = d === today() && !rpHist ? null : d; if (rpDate !== want0) { rpDate = want0; rpSn = 0; rpDay = null; rpHist = false; } } // sync the viewed day first so the title date matches the one under it
   const top = [h("div", { class: "hhead" }, h("h1", {}, "Tendinitis")), h("p", { class: "m hdate" }, (ptPage === "pt" ? (rpDate || rpLiveD()) : d) === today() ? "Today" : longDate(ptPage === "pt" ? (rpDate || rpLiveD()) : d))];
   if (ptPage === "pt") { const want = d === today() && !rpHist ? null : d; if (rpDate !== want) { rpDate = want; rpSn = 0; rpDay = null; rpHist = false; } return h("section", { style: mir }, ...top, sw, ...rpMain(), secDiv(), h("div", { style: "--ac:var(--rd);--on:var(--rdk)" }, calendarView(ptTap, "pt"))); }
   const rat = ptSeries(), imp = ptImpact(rat);
@@ -3007,19 +3008,20 @@ function rpArchive(r, key) {
 }
 function rpArchiveOld() {
   const r = rp(); let ch = false;
-  Object.keys(r.draft || {}).forEach(k => { const x = r.draft[k]; if (k.includes("@") || !x || !x._d || x._d === today()) return; if (x._sid || (x._ts && Date.now() - x._ts > 6 * 36e5)) { rpArchive(r, k); ch = true; } });
+  Object.keys(r.draft || {}).forEach(k => { const x = r.draft[k]; if (k.includes("@") || !x || !x._d || x._d === today()) return; rpArchive(r, k); ch = true; });
   if (ch) save();
 }
 // The day of a saved-for-later session: the exercise day its draft belongs to.
 const rpDraftDay = stage => { const tag = "@" + rpDate.replace(/-/g, "") + "s" + rpSn; for (const k of Object.keys(rp().draft || {})) { const m = k.match(/^(\d+)-(\d+)(@.*)$/); if (m && +m[1] === stage && m[3] === tag) return +m[2]; } return 0; };
-function rpLiveD() {
+function rpLiveD() { return today(); }
+function rpLiveDOld() {
   const r = rp(), t = today(); let best = t;
   Object.values(r.draft || {}).forEach(d => { if (d && d._d && d._d < best && !d._sid && rpHas(d) && !(d._ts && Date.now() - d._ts > 6 * 36e5)) best = d._d; });
   return best;
 }
 function rpDraft(stage, idx) {
   const r = rp(), key = stage + "-" + idx + rpDSuf();
-  if (!rpDate && r.draft[key] && r.draft[key]._d && r.draft[key]._d !== today() && r.draft[key]._ts && Date.now() - r.draft[key]._ts > 6 * 36e5) rpArchive(r, key); // an old unfinished session moves to the day it was started after 6 hours (one that crosses midnight is kept)
+  if (!rpDate && r.draft[key] && r.draft[key]._d && r.draft[key]._d !== today()) rpArchive(r, key); // an old unfinished session moves to the day it was started after 6 hours (one that crosses midnight is kept)
   if (!rpDate && r.draft[key] && r.draft[key]._sid && r.draft[key]._d && r.draft[key]._d !== today()) delete r.draft[key]; // finished on an earlier day: the new day starts fresh
   if (!r.draft[key] && rpDate) { delete rpSnap[key + "|" + rpDate]; const s = rpDaySess()[rpSn]; r.draft[key] = s && s.stage === stage && s.day === RP_DAYS[stage][idx].n ? rpPrefill(s) : {}; }
   const dr = r.draft[key] || (r.draft[key] = {});
