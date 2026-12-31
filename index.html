@@ -1121,6 +1121,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 .rppain.need>span{color:var(--mu);font-weight:inherit}.rppain.need .pain{border-radius:12px;padding:3px 4px;margin:0 -4px;animation:rpneed2 1.2s ease,dshake .45s}
 @keyframes rpneed2{0%{background:transparent}15%,70%{background:color-mix(in srgb,var(--rd) 14%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--rd) 35%,transparent)}100%{background:transparent;box-shadow:none}}
 .dclick:active:has(.dbtns:active,.drest:active){transform:none}
+.vnl.vnr{flex:1;min-width:0;margin:0 6px 0 10px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;text-align:left}
 </style>
 </head>
 <body>
@@ -1680,7 +1681,7 @@ function doneByDate() {
 function recPlan(t) {
   const done = doneByDate(), lastOn = {}; let recent = -1, best = "";
   // An exercise you did on a Custom day counts toward the workout it belongs to, so that workout is not recommended again right after.
-  list("sessions").forEach(x => { if (x.w !== "custom") return; PLAN.forEach(pl => { if (x.sets.some(z => pl.ex.some(e => e[0] === z.ex))) { const a = done[x.date] || (done[x.date] = []); if (!a.includes(pl.id)) a.push(pl.id); } }); });
+  list("sessions").forEach(x => { if (x.w !== "custom") return; PLAN.forEach(pl => { if (x.sets.some(z => pl.ex.some(e => e[0] === String(z.ex).split("~")[0]))) { const a = done[x.date] || (done[x.date] = []); if (!a.includes(pl.id)) a.push(pl.id); } }); });
   Object.keys(done).filter(d => d < t).sort().forEach(d => { PLAN.forEach((p, i) => { if (done[d].includes(p.id)) { lastOn[p.id] = d; if (d >= best) { best = d; recent = i; } } }); });
   let pick = null, pd = "~";
   for (let k = 1; k <= PLAN.length; k++) { const p = PLAN[(recent + k) % PLAN.length], d = lastOn[p.id] || ""; if (pick === null || d < pd) { pick = p; pd = d; } }
@@ -1800,8 +1801,7 @@ function exCard(p, id, name, s, opts) {
   sets.forEach(row => { const g = groups[groups.length - 1]; if (g && g.x.weight === row.x.weight && g.x.reps === row.x.reps) g.idx.push(row.i); else groups.push({ x: row.x, idx: [row.i] }); });
   const nt = opts && opts.note && state.vnotes && (state.vnotes[id] || "").trim();
   return h("div", { class: "card cardx" + (sets.length ? " exdone" : "") + (popK ? " cpop" : "") },
-    nt && h("div", { class: "vnl" }, nt),
-    h("div", { class: "row exh" }, icon(id, 46, name), h("span", { class: "exbs" },
+    h("div", { class: "row exh" }, icon(id, 46, name), nt && h("div", { class: "vnl vnr" }, nt), h("span", { class: "exbs" },
       opts && opts.note && h("button", { class: "iconbtn", "aria-label": name + ": note", onclick: () => { modal = { type: "vnote", ex: id, name }; renderModal(); } }, raw(NOTEI)),
       h("button", { class: "iconbtn", "aria-label": name + ": change the weights", onclick: () => { modal = { type: "wedit", ex: id, name }; renderModal(); } }, raw(PICKI)),
       h("button", { class: "iconbtn", "aria-label": name + " progress" + (newN ? " (" + newN + " new)" : ""), onclick: e => { if (newN) { delete state.chartNew[id]; save(); const nb = e.currentTarget.querySelector(".nbadge"); if (nb) nb.remove(); } modal = { type: "prog", ex: id, name, b: lastBucket(id), r: 30 }; renderModal(); } }, raw(CHART), newN > 0 && h("span", { class: "nbadge" }, "+" + newN)))),
@@ -1815,7 +1815,9 @@ function exCard(p, id, name, s, opts) {
 // Ids: "triceps", "triceps~2", "triceps~3" ... in order.
 const NOTEI = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V8H19M8.5 12.5h7M8.5 16h5"/></svg>';
 const VMAX = 5, VPEEK = 46, VGAP = 16;
-const vsel = {}, vpeek = {}, vanim = {}; // which copy is showing, whether the + is showing, and (after adding) where the slide starts
+// Which copy (card) of each exercise is showing is remembered, so the app reopens on the one you used last (e.g. the new gym).
+const vsel = new Proxy({}, { get: (_, k) => (state.vsel || {})[k], set: (_, k, v) => { if (((state.vsel || {})[k] || 0) !== (v || 0)) { (state.vsel = state.vsel || {})[k] = v; save(); } return true; } });
+const vpeek = {}, vanim = {}; // which copy is showing, whether the + is showing, and (after adding) where the slide starts
 const vCount = b => (state.vars && state.vars[b]) || 1;
 const vId = (b, k) => k ? b + "~" + (k + 1) : b;
 const vIds = b => Array.from({ length: vCount(b) }, (_, k) => vId(b, k));
@@ -4156,6 +4158,11 @@ function moneyDateModal() {
 // ---------- Daily: a quick snapshot of today ----------
 // Everything here is today only. Tapping a card opens the full page; the buttons on the cards just check things off.
 const goTab = (id, fn) => { tab = id; wk = null; cview = false; cgoal = null; if (fn) fn(); render(); scrollTo(0, 0); };
+// Every copy (card) of a plan exercise that was logged on a day: [{id, label, tl}]. Copy 1 keeps the plain name, later copies read "Shoulder press (barbell)" using the note you wrote on that card (or its number).
+function copyRows(e, t, firstToo) {
+  const ids = [...new Set([...vIds(e[0]), ...list("sessions").filter(x => x.date === t).flatMap(x => x.sets.map(z => z.ex)).filter(x => String(x).split("~")[0] === e[0])])];
+  return ids.map((id, k) => { const tl = todayLift(id, t); if (!tl || (k === 0 && !firstToo)) return null; const nt = ((state.vnotes || {})[id] || "").trim(); return { id, tl, label: k === 0 ? e[1] : e[1] + " (" + (nt || k + 1) + ")" }; }).filter(Boolean);
+}
 function todayLift(ex, t) { // the heaviest set logged on that very day (null when none)
   const sets = daySets(ex, t); if (!sets.length) return null;
   const top = sets.reduce((a, z) => z.weight > a.weight ? z : a, sets[0]);
@@ -4229,7 +4236,7 @@ function dailyView() {
     !compact && goBtn("workouts", () => { openWorkoutNow(pid, t); }),
     h("div", { class: "dch" }, h("div", {}, h("small", {}, "Workouts" + (compact && wRest ? " · rest day" : "")), h("div", { class: "dimgs" }, p.dogs.map(k => dogImg(k, (k === "legs" ? 0.4 : 0.3) * DOG_SCALE * (compact ? 0.667 : 1))))),
       h("div", { class: "dbtns" }, calBtn("w"), h("button", { class: "wchk" + (wOn || wRest ? " on" : ""), "aria-pressed": String(wOn || wRest), "aria-label": p.name + " done", onclick: () => { if (wRest) { delete restW[t]; save(); render(); } else toggleCheck(t, pid); } }, raw(CHECK)))),
-    !compact && (pid === "custom" ? PLAN.flatMap(x => x.ex).filter(([id]) => todayLift(id, t)) : p.ex).map(([id, name]) => { const tl = (inDone && wOn) || pid === "custom" ? todayLift(id, t) : null, l = tl || lastLift(id, t);
+    !compact && (pid === "custom" ? PLAN.flatMap(x => x.ex).flatMap(e => copyRows(e, t, true).map(r => ({ id: r.id, name: r.label }))) : p.ex.flatMap(e => [{ id: e[0], name: e[1] }, ...((inDone && wOn) ? copyRows(e, t, false).map(r => ({ id: r.id, name: r.label })) : [])])).map(({ id, name }) => { const tl = (inDone && wOn) || pid === "custom" ? todayLift(id, t) : null, l = tl || lastLift(id, t);
       return h("div", { class: "dex" }, h("span", {}, name), h("em", {}, l ? l.n + " × " + l.r + " at " + l.w + " " + UNIT : "No history", l && h("small", { class: "dlast" }, tl ? "logged today" : "last time"))); }),
     !compact && others.length > 0 && h("div", { class: "dnote" }, "Also done today: " + others.map(x => x.name).join(", ")),
     !compact && !inDone && !wOn && restBtn(restW, "Calisthenics"));
