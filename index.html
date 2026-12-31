@@ -1679,6 +1679,8 @@ function doneByDate() {
 // Recommended workout: the one you have gone longest without (so a missed workout comes back the next day, and it only moves on at midnight). With no history it goes Workout 1, 2, 3 around again.
 function recPlan(t) {
   const done = doneByDate(), lastOn = {}; let recent = -1, best = "";
+  // An exercise you did on a Custom day counts toward the workout it belongs to, so that workout is not recommended again right after.
+  list("sessions").forEach(x => { if (x.w !== "custom") return; PLAN.forEach(pl => { if (x.sets.some(z => pl.ex.some(e => e[0] === z.ex))) { const a = done[x.date] || (done[x.date] = []); if (!a.includes(pl.id)) a.push(pl.id); } }); });
   Object.keys(done).filter(d => d < t).sort().forEach(d => { PLAN.forEach((p, i) => { if (done[d].includes(p.id)) { lastOn[p.id] = d; if (d >= best) { best = d; recent = i; } } }); });
   let pick = null, pd = "~";
   for (let k = 1; k <= PLAN.length; k++) { const p = PLAN[(recent + k) % PLAN.length], d = lastOn[p.id] || ""; if (pick === null || d < pd) { pick = p; pd = d; } }
@@ -4154,6 +4156,11 @@ function moneyDateModal() {
 // ---------- Daily: a quick snapshot of today ----------
 // Everything here is today only. Tapping a card opens the full page; the buttons on the cards just check things off.
 const goTab = (id, fn) => { tab = id; wk = null; cview = false; cgoal = null; if (fn) fn(); render(); scrollTo(0, 0); };
+function todayLift(ex, t) { // the heaviest set logged on that very day (null when none)
+  const sets = daySets(ex, t); if (!sets.length) return null;
+  const top = sets.reduce((a, z) => z.weight > a.weight ? z : a, sets[0]);
+  return { n: sets.filter(z => z.weight === top.weight && z.reps === top.reps).length, w: top.weight, r: top.reps };
+}
 function lastLift(ex, t) { // the heaviest set from the most recent day this exercise was logged (before today when possible)
   const ss = list("sessions").filter(x => x.sets.some(z => z.ex === ex)).sort((a, b) => b.date.localeCompare(a.date) || (b.at || "").localeCompare(a.at || ""));
   const s = ss.find(x => x.date < t) || ss[0];
@@ -4222,8 +4229,8 @@ function dailyView() {
     !compact && goBtn("workouts", () => { openWorkoutNow(pid, t); }),
     h("div", { class: "dch" }, h("div", {}, h("small", {}, "Workouts" + (compact && wRest ? " · rest day" : "")), h("div", { class: "dimgs" }, p.dogs.map(k => dogImg(k, (k === "legs" ? 0.4 : 0.3) * DOG_SCALE * (compact ? 0.667 : 1))))),
       h("div", { class: "dbtns" }, calBtn("w"), h("button", { class: "wchk" + (wOn || wRest ? " on" : ""), "aria-pressed": String(wOn || wRest), "aria-label": p.name + " done", onclick: () => { if (wRest) { delete restW[t]; save(); render(); } else toggleCheck(t, pid); } }, raw(CHECK)))),
-    !compact && p.ex.map(([id, name]) => { const l = lastLift(id, t);
-      return h("div", { class: "dex" }, h("span", {}, name), h("em", {}, l ? l.n + " × " + l.r + " at " + l.w + " " + UNIT : "No history", l && h("small", { class: "dlast" }, "last time"))); }),
+    !compact && (pid === "custom" ? PLAN.flatMap(x => x.ex).filter(([id]) => todayLift(id, t)) : p.ex).map(([id, name]) => { const tl = (inDone && wOn) || pid === "custom" ? todayLift(id, t) : null, l = tl || lastLift(id, t);
+      return h("div", { class: "dex" }, h("span", {}, name), h("em", {}, l ? l.n + " × " + l.r + " at " + l.w + " " + UNIT : "No history", l && h("small", { class: "dlast" }, tl ? "logged today" : "last time"))); }),
     !compact && others.length > 0 && h("div", { class: "dnote" }, "Also done today: " + others.map(x => x.name).join(", ")),
     !compact && !inDone && !wOn && restBtn(restW, "Calisthenics"));
   // ----- Calisthenics (purple) -----
